@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>ZERO GRAU — Ar-condicionado novo</title>
+  <meta name="description" content="ZERO GRAU: venda de ar-condicionado novo. Split Inverter, Cassete e Piso-Teto com garantia de fábrica. Fale no WhatsApp (21) 99999-9999." />
+  <meta name="theme-color" content="#a2a7b2" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Unbounded:wght@800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <script type="importmap">
+    { "imports": { "three": "./vendor/three/three.module.js", "three/addons/": "./vendor/three/addons/" } }
+  </script>
+</head>
+<body>
+  <div id="app">
+    <canvas id="webgl" aria-hidden="true"></canvas>
+
+    <!-- Loader (ascii bar, like the reference) -->
+    <div id="loader"><div class="ascii" aria-label="Carregando"></div></div>
+
+    <!-- Fixed UI -->
+    <header class="ui ui-top-left" data-ui>
+      <a class="logo" href="#" aria-label="ZERO GRAU — início" data-home>
+        <span class="logo-word">ZERO</span><span class="logo-deg">°</span><span class="logo-word">GRAU</span>
+      </a>
+    </header>
+
+    <aside class="ui ui-top-right home-only" id="credits" aria-label="Créditos">
+      <p class="small" data-scramble>// Copyright © 2026</p>
+      <p class="small credit" data-scramble>Uma criação Base Studio.<br />Todos os direitos reservados.</p>
+    </aside>
+
+    <div class="ui ui-bottom-left">
+      <p class="small scroll-hint" id="scrollHint" data-scramble>Role para baixo para<br />descobrir.</p>
+      <button class="small sound" id="sound" type="button" aria-pressed="false">
+        <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M2 6h3l4-3v10L5 10H2z" fill="none" stroke="currentColor" stroke-width="1.2"/><path class="x" d="M11 6l4 4M15 6l-4 4" stroke="currentColor" stroke-width="1.2"/><path class="w" d="M11 5.5c1.2 1.4 1.2 3.6 0 5M12.8 4c2 2.3 2 5.7 0 8" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>
+        <span>Som: <b id="soundState">Off</b></span>
+      </button>
+    </div>
+
+    <!-- Addition: WhatsApp CTA (always visible) -->
+    <a class="ui ui-bottom-right wa" id="waCta" href="https://wa.me/5521999999999?text=Ol%C3%A1%2C%20Zero%20Grau!%20Quero%20um%20or%C3%A7amento%20de%20ar-condicionado." target="_blank" rel="noopener">
+      <span class="wa-dot" aria-hidden="true"></span>
+      <svg class="wa-icon" viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><path fill="currentColor" d="M16 3C8.8 3 3 8.7 3 15.8c0 2.5.7 4.9 2 6.9L3.2 29l6.5-1.7c1.9 1 4.1 1.6 6.3 1.6 7.2 0 13-5.7 13-12.8S23.2 3 16 3zm0 23.6c-2 0-3.9-.5-5.6-1.5l-.4-.2-3.9 1 1-3.7-.3-.4c-1.1-1.7-1.7-3.7-1.7-5.8C5.1 9.9 10 5.2 16 5.2s10.9 4.7 10.9 10.6S22 26.6 16 26.6z"/><path fill="currentColor" d="M22.1 18.6c-.3-.2-2-1-2.3-1.1-.3-.1-.5-.2-.7.2-.2.3-.9 1.1-1.1 1.3-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.7-1.7-1-.9-1.7-2-1.9-2.3-.2-.3 0-.5.2-.7l.5-.6c.2-.2.2-.3.3-.6.1-.2 0-.4 0-.6l-1-2.5c-.3-.7-.6-.6-.8-.6h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.3 1.4 3.5c.2.2 2.4 3.7 5.9 5.1 2.9 1.1 3.5.9 4.1.8.6-.1 2-.8 2.3-1.6.3-.8.3-1.5.2-1.6-.1-.2-.3-.3-.6-.4z"/></svg>
+      <span class="wa-txt"><span class="small">/// WhatsApp</span><span class="wa-num">(21) 99999-9999</span></span>
+    </a>
+
+    <!-- HUD overlays (home labels + product HUD) -->
+    <svg id="hudLines" aria-hidden="true"></svg>
+    <div id="homeLabels" aria-hidden="true"></div>
+    <div id="productHud"></div>
+
+    <!-- Contact room (entry scene) -->
+    <nav id="contactHud" aria-label="Contato">
+      <p class="small title fale">/// Fale conosco</p>
+      <div class="carousel">
+        <button class="arrow" id="cPrev" type="button" aria-label="Anterior">←</button>
+        <a class="clabel" id="cLink" target="_blank" rel="noopener"><span class="br">[</span><span id="cName">WhatsApp</span><span class="br">]</span></a>
+        <span class="small count" id="cCount">1/3</span>
+        <button class="arrow" id="cNext" type="button" aria-label="Próximo">→</button>
+      </div>
+      <p class="small csub" id="cSub">(21) 99999-9999</p>
+    </nav>
+
+    <!-- Product detail -->
+    <section id="detail" aria-hidden="true" aria-labelledby="detailTitle">
+      <button class="small close" id="detailClose" type="button">[ Fechar ]</button>
+      <div class="detail-inner">
+        <p class="small code" id="detailCode"></p>
+        <h2 id="detailTitle"></h2>
+        <p class="small title">////// Resumo</p>
+        <p class="detail-text" id="detailText"></p>
+        <p class="small title">/// Especificações</p>
+        <ul id="detailSpecs"></ul>
+        <p class="small title">/// Comprar</p>
+        <div class="detail-actions">
+          <a class="detail-btn buy" id="detailBuy" target="_blank" rel="noopener">Comprar agora</a>
+          <button class="detail-btn cart" id="detailCart" type="button">Adicionar ao carrinho</button>
+          <p class="small cart-msg" id="cartMsg" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+
+    <noscript><p class="nojs">Ative o JavaScript para ver a experiência ZERO GRAU. WhatsApp: (21) 99999-9999.</p></noscript>
+    <p class="nowebgl" id="nowebgl" hidden>Seu navegador não suporta WebGL2. Fale com a ZERO GRAU no WhatsApp: <a href="https://wa.me/5521999999999">(21) 99999-9999</a>.</p>
+  </div>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

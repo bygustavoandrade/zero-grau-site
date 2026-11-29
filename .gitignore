@@ -1,0 +1,9 @@
+# ferramentas e evidências de captura (não fazem parte do site)
+.reanimate/
+.claude/
+node_modules/
+
+# sistema
+.DS_Store
+Thumbs.db
+desktop.ini
