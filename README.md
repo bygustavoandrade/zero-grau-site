@@ -9,7 +9,7 @@ O site é estático (sem build). Precisa apenas de um servidor local, porque os 
 
 1. Baixe o projeto:
    ```powershell
-   gh repo clone basestudio470/zero-grau-site
+   gh repo clone bygustavoandrade/zero-grau-site
    ```
    (ou, no GitHub, **Code → Download ZIP** e descompacte)
 2. Entre na pasta:
