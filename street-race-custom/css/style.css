@@ -729,8 +729,6 @@ h1, h2, h3, .sec-title, .stat b, .power b, .rating-num b, .gear b, .speed b, .fi
 
 .hx-car { position: absolute; left: 50%; top: 12.4cqw; width: 61cqw; aspect-ratio: 867 / 387; translate: -50% 0; }
 .hx-car canvas { position: absolute; left: -22%; right: -22%; top: -30%; bottom: -16%; width: 144%; height: 146%; pointer-events: none; }
-.hx-car-img { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; pointer-events: none; }
-.hx-car.static .hx-car-img { opacity: 1; }
 .hx-shadow { position: absolute; left: 6%; right: 4%; bottom: -3%; height: 16%; border-radius: 50%; background: radial-gradient(closest-side, rgba(0, 0, 0, 0.75), transparent); z-index: -1; transition: opacity 0.8s; }
 .hx-car.dust .hx-shadow { opacity: 0.15; }
 

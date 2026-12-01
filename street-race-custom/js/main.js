@@ -176,6 +176,7 @@ function sizeProjects() {
 }
 
 /* ---------- scroll-driven frame ---------- */
+const heroEl = $('#inicio');
 const nav = $('#nav'), tach = $('#tachFill'), gearEl = $('#gear'), kmhEl = $('#kmh');
 const sections = $$('[data-gear]');
 const navLinks = $$('.nav-links a');
@@ -206,6 +207,10 @@ function frame(now) {
   }
   kmh = lerp(kmh, Math.min(320, Math.abs(v) * 0.09), 0.08);
   kmhEl.textContent = String(Math.round(kmh)).padStart(3, '0');
+
+  // hero: the Eclipse blows away as the page scrolls past it
+  const hh = heroEl.offsetHeight || innerHeight;
+  hero.setScroll(clamp((y / (hh * 0.6) - 0.12) / 0.88));
 
   // manifesto words
   const mr = mani.getBoundingClientRect();

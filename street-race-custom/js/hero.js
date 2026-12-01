@@ -1,6 +1,7 @@
 // HOME hero: the lit disc with its curved spec band (SVG, 1440×940 design space)
-// and the Eclipse drawn as particles — it assembles on arrival, turns to dust in the wind
-// every few seconds (or on click/tap) and rebuilds itself; the mouse pushes particles aside.
+// and the Eclipse as a living 3D cloud of beads (WebGL).
+
+import * as THREE from '../vendor/three/three.module.js';
 
 const $ = (s, r = document) => r.querySelector(s);
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -76,229 +77,272 @@ function buildRing(svg, specs) {
   });
 }
 
-/* ---------------- the Eclipse in particles ---------------- */
-const LIME = [184, 230, 42], WHITE = [240, 243, 247];
-const easeOut = (t) => 1 - Math.pow(1 - t, 3);
-const easeInOut = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
-const pack = (r, g, b) => (b << 16) | (g << 8) | r; // little-endian RGBA without alpha
+/* ---------------- the Eclipse as a 3D particle cloud (WebGL) ----------------
+   No photo is ever shown: the cut-out image is only read to place ~35k beads.
+   Each bead gets a colour from the photo and a depth from how far it sits inside the
+   silhouette, so the car has volume. The beads breathe, the car floats and turns a little
+   towards the mouse, beads near the cursor are pushed away, it arrives from the left on load
+   and blows away as dust when the page scrolls (or on click) and rebuilds itself. */
 
-class CarDust {
-  constructor(box, canvas, img) {
-    this.box = box; this.canvas = canvas; this.img = img;
-    this.ctx = canvas.getContext('2d');
-    this.state = 'hidden';
-    this.pointer = null;
+const VERT = `
+  uniform float uTime, uAssemble, uDissolve, uScale, uHalfW, uMouseOn, uRadius;
+  uniform vec2 uMouse;
+  attribute vec3 aColor;
+  attribute vec4 aSeed;
+  varying vec3 vColor;
+  varying float vAlpha;
+  float ease(float t) { return 1.0 - pow(1.0 - t, 3.0); }
+  void main() {
+    vec3 p = position;
+    float front = clamp(p.x / uHalfW * 0.5 + 0.5, 0.0, 1.0);
+
+    // arrival: beads fly in from the left, the nose first
+    float ta = clamp((uAssemble * 1.7 - (1.0 - front) * 0.5 - aSeed.x * 0.35), 0.0, 1.0);
+    vec3 start = p + vec3(-16.0 - aSeed.y * 10.0, (aSeed.z - 0.5) * 7.0, (aSeed.w - 0.5) * 8.0);
+    p = mix(start, p, ease(ta));
+
+    // breathing
+    p += 0.03 * vec3(sin(uTime * 1.3 + aSeed.x * 40.0), cos(uTime * 1.1 + aSeed.y * 31.0), sin(uTime * 0.9 + aSeed.z * 23.0));
+
+    // wind: a sweep runs nose -> tail and blows the beads backwards and up
+    float k = clamp(uDissolve * 1.9 - (1.0 - front) * 0.75 - aSeed.x * 0.3, 0.0, 1.0);
+    float k2 = k * k;
+    p += vec3(-k2 * (5.0 + aSeed.y * 12.0),
+              k * (aSeed.z - 0.35) * 2.6 + k2 * (0.8 + aSeed.w * 2.2),
+              (aSeed.w - 0.5) * k * 5.0);
+    p.y += sin(p.x * 1.7 + uTime * 2.0 + aSeed.y * 6.0) * 0.35 * k;
+
+    // the cursor pushes beads aside (and towards the camera)
+    vec2 d = p.xy - uMouse;
+    float dist = length(d);
+    float f = (1.0 - smoothstep(0.0, uRadius, dist)) * uMouseOn * (1.0 - k);
+    p.xy += normalize(d + 1e-4) * f * (0.55 + aSeed.y * 0.5);
+    p.z += f * (0.9 + aSeed.z * 0.8);
+
+    vec4 mv = modelViewMatrix * vec4(p, 1.0);
+    gl_Position = projectionMatrix * mv;
+    gl_PointSize = uScale * (0.75 + aSeed.w * 0.5) * (1.0 - k * 0.45) / -mv.z;
+    vColor = mix(aColor, vec3(0.72, 0.9, 0.16), k * 0.55 * step(0.45, aSeed.z));
+    vAlpha = ta * (1.0 - smoothstep(0.55, 1.0, k));
+  }`;
+
+const FRAG = `
+  varying vec3 vColor;
+  varying float vAlpha;
+  void main() {
+    vec2 c = gl_PointCoord * 2.0 - 1.0;
+    float r2 = dot(c, c);
+    if (r2 > 1.0 || vAlpha < 0.02) discard;
+    vec3 n = vec3(c.x, -c.y, sqrt(1.0 - r2));
+    vec3 L = normalize(vec3(-0.45, 0.65, 0.62));
+    float diff = max(dot(n, L), 0.0);
+    float spec = pow(max(dot(reflect(-L, n), vec3(0.0, 0.0, 1.0)), 0.0), 22.0);
+    vec3 col = vColor * (0.28 + 0.9 * diff) + spec * 0.28;
+    gl_FragColor = vec4(col, vAlpha);
+  }`;
+
+class CarCloud {
+  constructor(box, canvas, src) {
+    this.box = box; this.canvas = canvas;
+    this.image = new Image();
+    this.image.decoding = 'async';
+    this.image.src = src;
     this.visible = true;
-    this.raf = 0;
+    this.mouse = { x: 0, y: 0, on: 0, tx: 0, ty: 0, inside: false };
+    this.tilt = { x: 0, y: 0, tx: 0, ty: 0 };
+    this.assemble = 0; this.assembling = false;
+    this.burst = 0; this.burstT = -1;
+    this.scrollDis = 0;
   }
 
   async init() {
-    try { await this.img.decode(); } catch { /* still usable once loaded */ }
-    if (!this.img.complete || !this.img.naturalWidth) await new Promise((r) => this.img.addEventListener('load', r, { once: true }));
-    this.layout();
-    let w = this.canvas.clientWidth;
-    new ResizeObserver(() => {
-      if (Math.abs(this.canvas.clientWidth - w) < 2) return;
-      w = this.canvas.clientWidth;
-      const s = this.state; this.layout();
-      if (s !== 'hidden') this.toStatic();
-    }).observe(this.box);
-    new IntersectionObserver(([e]) => { this.visible = e.isIntersecting; }, { threshold: 0.2 }).observe(this.box);
+    try { await this.image.decode(); } catch { await new Promise((r) => { if (this.image.complete) r(); else this.image.onload = r; }); }
+    try {
+      this.renderer = new THREE.WebGLRenderer({ canvas: this.canvas, alpha: true, antialias: false, powerPreference: 'high-performance' });
+    } catch { this.fallback(); return this; }
+    this.renderer.setClearColor(0x000000, 0);
+    this.scene = new THREE.Scene();
+    this.camera = new THREE.PerspectiveCamera(28, 1, 0.1, 200);
+    this.group = new THREE.Group();
+    this.scene.add(this.group);
+    this.build();
+    this.resize();
+    new ResizeObserver(() => this.resize()).observe(this.box);
+    new IntersectionObserver(([e]) => { this.visible = e.isIntersecting; if (this.visible) this.loop(); }, { threshold: 0.05 }).observe(this.box);
     this.bind();
+    if (reduce) { this.assemble = 1; this.render(0); }
     return this;
   }
 
-  layout() {
-    const cw = this.canvas.clientWidth, ch = this.canvas.clientHeight;
-    if (!cw || !ch) { this.ok = false; return; }
-    const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
-    this.dpr = dpr;
-    const W = (this.W = this.canvas.width = Math.round(cw * dpr));
-    const H = (this.H = this.canvas.height = Math.round(ch * dpr));
-    // the canvas is the car box grown by 22% left/right, 30% top, 16% bottom (room for dust)
-    const cx = (W * 22) / 144, cwid = (W * 100) / 144, cy = (H * 30) / 146, chei = (H * 100) / 146;
-    this.car = { x: cx, y: cy, w: cwid, h: chei };
-    let data;
-    try {
-      const off = document.createElement('canvas'); off.width = W; off.height = H;
-      const o = off.getContext('2d', { willReadFrequently: true });
-      o.drawImage(this.img, cx, cy, cwid, chei);
-      data = o.getImageData(0, 0, W, H).data;
-    } catch { this.ok = false; return; } // e.g. file:// — keep the plain image
-    const step = Math.max(2, Math.round(cwid / 430));
-    this.step = step;
-    const pts = [];
-    for (let y = Math.floor(cy); y < cy + chei; y += step) {
-      for (let x = Math.floor(cx); x < cx + cwid; x += step) {
-        const i = (y * W + x) * 4;
-        if (data[i + 3] > 150) pts.push(x, y, data[i], data[i + 1], data[i + 2]);
+  build() {
+    const img = this.image, iw = img.naturalWidth, ih = img.naturalHeight;
+    const small = innerWidth < 700;
+    const cols = small ? 240 : 360;
+    const rows = Math.round((cols * ih) / iw);
+    const off = document.createElement('canvas'); off.width = cols; off.height = rows;
+    const o = off.getContext('2d', { willReadFrequently: true });
+    o.drawImage(img, 0, 0, cols, rows);
+    const px = o.getImageData(0, 0, cols, rows).data;
+    // inside-ness: chamfer distance to the silhouette edge -> depth (body bulges towards the camera)
+    const inside = new Float32Array(cols * rows);
+    for (let i = 0; i < cols * rows; i++) inside[i] = px[i * 4 + 3] > 140 ? 1e6 : 0;
+    const at = (x, y) => (x < 0 || y < 0 || x >= cols || y >= rows ? 0 : inside[y * cols + x]);
+    for (let y = 0; y < rows; y++) for (let x = 0; x < cols; x++) {
+      const i = y * cols + x; if (!inside[i]) continue;
+      inside[i] = Math.min(inside[i], at(x - 1, y) + 1, at(x, y - 1) + 1, at(x - 1, y - 1) + 1.414, at(x + 1, y - 1) + 1.414);
+    }
+    for (let y = rows - 1; y >= 0; y--) for (let x = cols - 1; x >= 0; x--) {
+      const i = y * cols + x; if (!inside[i]) continue;
+      inside[i] = Math.min(inside[i], at(x + 1, y) + 1, at(x, y + 1) + 1, at(x + 1, y + 1) + 1.414, at(x - 1, y + 1) + 1.414);
+    }
+    let dmax = 1; for (let i = 0; i < inside.length; i++) if (inside[i] > dmax && inside[i] < 1e5) dmax = inside[i];
+
+    const W = 10, H = (W * ih) / iw, sp = W / cols;
+    this.halfW = W / 2; this.spacing = sp;
+    const pos = [], col = [], seed = [];
+    const push = (x, y, z, r, g, b) => {
+      pos.push(x, y, z); col.push(r, g, b);
+      seed.push(Math.random(), Math.random(), Math.random(), Math.random());
+    };
+    for (let y = 0; y < rows; y++) for (let x = 0; x < cols; x++) {
+      const i = y * cols + x;
+      if (!inside[i]) continue;
+      const j = i * 4;
+      // photo colour, lifted a little so dark parts still read as beads
+      const r = Math.pow(px[j] / 255, 0.9), g = Math.pow(px[j + 1] / 255, 0.9), b = Math.pow(px[j + 2] / 255, 0.9);
+      const d = inside[i] / dmax;
+      const wx = (x + 0.5) * sp - W / 2 + (Math.random() - 0.5) * sp * 0.7;
+      const wy = H / 2 - (y + 0.5) * sp + (Math.random() - 0.5) * sp * 0.7;
+      const wz = Math.sqrt(d) * 1.5 + (Math.random() - 0.5) * 0.06;
+      push(wx, wy, wz, r, g, b);
+      // loose beads around the outline, like a scan that is not quite finished
+      if (inside[i] <= 2 && Math.random() < 0.16) {
+        const a = Math.random() * Math.PI * 2, rr = sp * (2 + Math.random() * 6);
+        push(wx + Math.cos(a) * rr, wy + Math.sin(a) * rr, wz + (Math.random() - 0.5) * 0.5, r * 0.85, g * 0.85, b * 0.85);
       }
     }
-    const n = (this.n = pts.length / 5);
-    this.tx = new Float32Array(n); this.ty = new Float32Array(n);
-    this.x = new Float32Array(n); this.y = new Float32Array(n);
-    this.sx = new Float32Array(n); this.sy = new Float32Array(n);
-    this.vx = new Float32Array(n); this.vy = new Float32Array(n);
-    this.a = new Float32Array(n); this.seed = new Float32Array(n);
-    this.rel = new Uint8Array(n);
-    this.col = new Uint32Array(n); this.dust = new Uint32Array(n);
-    for (let k = 0; k < n; k++) {
-      const j = k * 5;
-      this.tx[k] = this.x[k] = pts[j]; this.ty[k] = this.y[k] = pts[j + 1];
-      const r = pts[j + 2], g = pts[j + 3], b = pts[j + 4];
-      const s = (this.seed[k] = Math.random());
-      this.col[k] = pack(r, g, b);
-      const t = s < 0.4 ? LIME : s < 0.6 ? WHITE : null;
-      this.dust[k] = t ? pack((r + t[0] * 2) / 3, (g + t[1] * 2) / 3, (b + t[2] * 2) / 3) : this.col[k];
-      this.a[k] = 1;
+    // a faint haze of stray beads around the car
+    for (let n = 0; n < 320; n++) {
+      push((Math.random() - 0.5) * W * 1.15, (Math.random() - 0.62) * H * 1.15, (Math.random() - 0.5) * 2.2, 0.5, 0.58, 0.4);
     }
-    this.frame = new ImageData(W, H);
-    this.buf = new Uint32Array(this.frame.data.buffer);
-    this.ok = true;
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+    geo.setAttribute('aColor', new THREE.Float32BufferAttribute(col, 3));
+    geo.setAttribute('aSeed', new THREE.Float32BufferAttribute(seed, 4));
+    this.uniforms = {
+      uTime: { value: 0 }, uAssemble: { value: 0 }, uDissolve: { value: 0 }, uScale: { value: 1 },
+      uHalfW: { value: W / 2 }, uMouse: { value: new THREE.Vector2(99, 99) }, uMouseOn: { value: 0 }, uRadius: { value: 1.1 },
+    };
+    const mat = new THREE.ShaderMaterial({ vertexShader: VERT, fragmentShader: FRAG, uniforms: this.uniforms, transparent: true, depthWrite: true });
+    this.points = new THREE.Points(geo, mat);
+    this.points.frustumCulled = false;
+    this.group.add(this.points);
+    this.count = pos.length / 3;
+  }
+
+  resize() {
+    const w = this.canvas.clientWidth, h = this.canvas.clientHeight;
+    if (!w || !h || !this.renderer) return;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    this.renderer.setPixelRatio(dpr);
+    this.renderer.setSize(w, h, false);
+    const cam = this.camera;
+    cam.aspect = w / h;
+    // the canvas is the car box grown 22% left/right, 30% top and 16% bottom
+    const visW = 10 * 1.44, visH = visW / cam.aspect;
+    const t = Math.tan((cam.fov * RAD) / 2);
+    const D = visH / (2 * t);
+    const offY = ((30 + 50) / 146 - 0.5) * visH;
+    cam.position.set(0, offY, D);
+    cam.lookAt(0, offY, 0);
+    cam.updateProjectionMatrix();
+    this.dist = D;
+    this.uniforms.uScale.value = this.spacing * 1.25 * (h * dpr) / (2 * t);
+    this.render(performance.now());
   }
 
   bind() {
-    const at = (e) => {
+    const ray = new THREE.Raycaster(), ndc = new THREE.Vector2(), plane = new THREE.Plane(new THREE.Vector3(0, 0, 1), -0.75), hit = new THREE.Vector3();
+    const hero = this.box.closest('.hx') || this.box;
+    hero.addEventListener('pointermove', (e) => {
       const r = this.canvas.getBoundingClientRect();
-      return { x: (e.clientX - r.left) * this.dpr, y: (e.clientY - r.top) * this.dpr };
-    };
-    this.box.addEventListener('pointermove', (e) => {
-      if (e.pointerType !== 'mouse' || !this.ok || reduce) return;
-      this.pointer = at(e);
-      if (this.state === 'idle') { this.toParticles(); this.state = 'touch'; this.loop(); }
+      ndc.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
+      this.tilt.tx = Math.max(-1, Math.min(1, ndc.x));
+      this.tilt.ty = Math.max(-1, Math.min(1, ndc.y));
+      ray.setFromCamera(ndc, this.camera);
+      if (ray.ray.intersectPlane(plane, hit)) {
+        this.group.worldToLocal(hit);
+        this.mouse.tx = hit.x; this.mouse.ty = hit.y;
+        this.mouse.inside = Math.abs(hit.x) < this.halfW * 1.15 && Math.abs(hit.y) < 3.2;
+      }
+      this.loop();
     });
-    this.box.addEventListener('pointerleave', () => { this.pointer = null; });
-    this.box.addEventListener('click', () => { if (this.state === 'idle' || this.state === 'touch') this.dissolve(); });
-    // ambient: blow the car away now and then, then rebuild it
-    setInterval(() => {
-      if (this.state === 'idle' && this.visible && !document.hidden) this.dissolve();
-    }, 9000);
+    hero.addEventListener('pointerleave', () => { this.mouse.inside = false; this.tilt.tx = 0; this.tilt.ty = 0; });
+    this.box.addEventListener('click', () => { if (this.burstT < 0) { this.burstT = performance.now(); this.loop(); } });
+    this.box.style.cursor = 'pointer';
   }
 
-  toStatic() {
-    this.state = 'idle';
-    this.box.classList.add('static');
-    this.box.classList.remove('dust');
-    setTimeout(() => { if (this.state === 'idle') this.ctx.clearRect(0, 0, this.W, this.H); }, 450);
-  }
-  toParticles() {
-    for (let k = 0; k < this.n; k++) { this.x[k] = this.tx[k]; this.y[k] = this.ty[k]; this.a[k] = 1; this.vx[k] = this.vy[k] = 0; }
-    this.render();
-    this.box.classList.remove('static');
-  }
+  setScroll(p) { this.scrollDis = p; this.loop(); }
 
   intro() {
-    if (!this.ok || reduce) { this.box.classList.add('static'); this.state = 'idle'; return; }
-    const { W, H } = this;
-    for (let k = 0; k < this.n; k++) {
-      // arrives from the left like it is driving in, front first
-      this.sx[k] = this.tx[k] - W * (0.35 + Math.random() * 0.55);
-      this.sy[k] = this.ty[k] + (Math.random() - 0.5) * H * 0.35;
-      this.a[k] = 0; this.rel[k] = 0;
-    }
-    this.begin('assemble', 1700, false);
-  }
-
-  dissolve() {
-    if (!this.ok) return;
-    if (this.state === 'idle') this.toParticles();
-    this.rel.fill(0);
-    this.box.classList.add('dust');
-    this.begin('dissolve', 1200);
-  }
-
-  begin(state, dur, fromCurrent = true) {
-    this.state = state; this.t0 = performance.now(); this.dur = dur; this.fromCurrent = fromCurrent;
+    if (reduce || !this.renderer) { this.assemble = 1; this.render(0); return; }
+    this.assembling = true; this.t0 = performance.now();
     this.loop();
   }
-  loop() { if (!this.raf) this.raf = requestAnimationFrame((t) => this.tick(t)); }
 
-  tick(now) {
-    this.raf = 0;
-    const t = (now - this.t0) / this.dur;
-    const { car } = this;
-    let more = true;
+  loop() { if (!this.raf && this.renderer) this.raf = requestAnimationFrame((t) => { this.raf = 0; this.frame(t); }); }
 
-    if (this.state === 'assemble' || this.state === 'reform') {
-      let done = true;
-      for (let k = 0; k < this.n; k++) {
-        const front = (this.tx[k] - car.x) / car.w;
-        const d = this.state === 'assemble' ? (1 - front) * 0.35 + this.seed[k] * 0.2 : front * 0.3 + this.seed[k] * 0.25;
-        const p = Math.min(1, Math.max(0, (t - d) / 0.5));
-        if (p < 1) done = false;
-        const e = this.state === 'assemble' ? easeOut(p) : easeInOut(p);
-        this.x[k] = this.sx[k] + (this.tx[k] - this.sx[k]) * e;
-        this.y[k] = this.sy[k] + (this.ty[k] - this.sy[k]) * e;
-        this.a[k] = Math.min(1, p * 1.6);
-        if (p >= 1) this.rel[k] = 0;
-      }
-      this.render(this.state === 'reform');
-      if (done) { this.toStatic(); more = false; }
-    } else if (this.state === 'dissolve') {
-      // the wind blows from the front: a sweep runs nose -> tail and releases the dust backwards
-      const sweep = t * 1.3, time = now * 0.001, dpr = this.dpr;
-      let alive = 0;
-      for (let k = 0; k < this.n; k++) {
-        if (!this.rel[k]) {
-          const pos = 1 - (this.tx[k] - car.x) / car.w + this.seed[k] * 0.25;
-          if (sweep > pos) {
-            this.rel[k] = 1;
-            this.vx[k] = -(1.2 + Math.random() * 4.5) * dpr;
-            this.vy[k] = (-1.4 + Math.random() * 1.2) * dpr;
-          } else { alive++; continue; }
-        }
-        this.vx[k] += Math.sin(this.y[k] * 0.012 + time * 3 + this.seed[k] * 7) * 0.08 * dpr;
-        this.vy[k] += (Math.cos(this.x[k] * 0.01 + time * 2) * 0.06 - 0.03) * dpr;
-        this.x[k] += this.vx[k]; this.y[k] += this.vy[k];
-        this.a[k] -= 0.008 + this.seed[k] * 0.012;
-        if (this.a[k] > 0.02) alive++;
-      }
-      this.render(true);
-      if (alive === 0 || t > 3.2) {
-        for (let k = 0; k < this.n; k++) { this.sx[k] = this.x[k]; this.sy[k] = this.y[k]; }
-        this.box.classList.remove('dust');
-        this.begin('reform', 1900);
-        return;
-      }
-    } else if (this.state === 'touch') {
-      const p = this.pointer, R = 90 * this.dpr, R2 = R * R;
-      let moving = 0;
-      for (let k = 0; k < this.n; k++) {
-        let ax = (this.tx[k] - this.x[k]) * 0.07, ay = (this.ty[k] - this.y[k]) * 0.07;
-        if (p) {
-          const dx = this.x[k] - p.x, dy = this.y[k] - p.y, d2 = dx * dx + dy * dy;
-          if (d2 < R2 && d2 > 0.01) { const d = Math.sqrt(d2), s = ((R - d) / R) * 2.6 * this.dpr; ax += (dx / d) * s; ay += (dy / d) * s - s * 0.25; }
-        }
-        this.vx[k] = (this.vx[k] + ax) * 0.8; this.vy[k] = (this.vy[k] + ay) * 0.8;
-        this.x[k] += this.vx[k]; this.y[k] += this.vy[k];
-        if (Math.abs(this.x[k] - this.tx[k]) + Math.abs(this.y[k] - this.ty[k]) > 0.6) moving++;
-      }
-      this.render(false, true);
-      if (!p && moving === 0) { this.toStatic(); more = false; }
-    } else more = false;
-
-    if (more) this.loop();
+  frame(now) {
+    if (!this.visible || document.hidden) return;
+    if (this.assembling) {
+      this.assemble = Math.min(1, (now - this.t0) / 2600);
+      if (this.assemble >= 1) this.assembling = false;
+    }
+    if (this.burstT >= 0) {
+      const t = (now - this.burstT) / 4200; // out 0-45%, hold, back in
+      this.burst = t < 0.45 ? Math.sin((t / 0.45) * Math.PI / 2) : t < 0.55 ? 1 : t < 1 ? Math.cos(((t - 0.55) / 0.45) * Math.PI / 2) : 0;
+      if (t >= 1) { this.burstT = -1; this.burst = 0; }
+    }
+    const m = this.mouse;
+    m.x += (m.tx - m.x) * 0.18; m.y += (m.ty - m.y) * 0.18;
+    m.on += ((m.inside ? 1 : 0) - m.on) * 0.08;
+    this.tilt.x += (this.tilt.tx - this.tilt.x) * 0.05;
+    this.tilt.y += (this.tilt.ty - this.tilt.y) * 0.05;
+    this.render(now);
+    this.loop(); // the cloud is always alive while it is on screen
   }
 
-  render(dusty = false, touch = false) {
-    const { buf, W, H } = this;
-    buf.fill(0);
-    const s = this.step;
-    for (let k = 0; k < this.n; k++) {
-      const a = this.a[k];
-      if (a <= 0.02) continue;
-      const x0 = this.x[k] | 0, y0 = this.y[k] | 0;
-      const released = this.rel[k] === 1;
-      const sz = released ? Math.max(1, Math.round(s * (0.35 + a * 0.5))) : s;
-      if (x0 < 0 || y0 < 0 || x0 + sz >= W || y0 + sz >= H) continue;
-      let c = (dusty && released) || (touch && (Math.abs(this.x[k] - this.tx[k]) > 3)) ? this.dust[k] : this.col[k];
-      c = (c | (((a * 255) | 0) << 24)) >>> 0;
-      for (let yy = 0; yy < sz; yy++) {
-        const row = (y0 + yy) * W + x0;
-        for (let xx = 0; xx < sz; xx++) buf[row + xx] = c;
-      }
+  render(now) {
+    if (!this.renderer) return;
+    const u = this.uniforms, t = now * 0.001;
+    u.uTime.value = reduce ? 0 : t;
+    u.uAssemble.value = this.assemble;
+    u.uDissolve.value = Math.min(1, Math.max(this.scrollDis, this.burst));
+    u.uMouse.value.set(this.mouse.x, this.mouse.y);
+    u.uMouseOn.value = this.mouse.on;
+    const sway = reduce ? 0 : Math.sin(t * 0.35) * 0.05;
+    this.group.rotation.y = -0.1 + this.tilt.x * 0.22 + sway;
+    this.group.rotation.x = 0.04 - this.tilt.y * 0.08;
+    this.group.position.y = reduce ? 0 : Math.sin(t * 0.8) * 0.05;
+    this.box.classList.toggle('dust', u.uDissolve.value > 0.25);
+    this.renderer.render(this.scene, this.camera);
+  }
+
+  fallback() {
+    // no WebGL: draw the beads once with 2D canvas (still no photo)
+    const c = this.canvas, x = c.getContext('2d');
+    const w = (c.width = c.clientWidth), h = (c.height = c.clientHeight);
+    const img = this.image, cols = 200, rows = Math.round((cols * img.naturalHeight) / img.naturalWidth);
+    const off = document.createElement('canvas'); off.width = cols; off.height = rows;
+    const o = off.getContext('2d'); o.drawImage(img, 0, 0, cols, rows);
+    const px = o.getImageData(0, 0, cols, rows).data;
+    const cw = w / 1.44, ox = w * (22 / 144), oy = h * (30 / 146), s = cw / cols;
+    for (let y = 0; y < rows; y++) for (let xx = 0; xx < cols; xx++) {
+      const j = (y * cols + xx) * 4;
+      if (px[j + 3] < 140) continue;
+      x.fillStyle = `rgb(${px[j]},${px[j + 1]},${px[j + 2]})`;
+      x.beginPath(); x.arc(ox + xx * s + s / 2, oy + y * s + s / 2, s * 0.42, 0, Math.PI * 2); x.fill();
     }
-    this.ctx.putImageData(this.frame, 0, 0);
   }
 }
 
@@ -306,7 +350,11 @@ export function initHero() {
   const svg = $('#hxRing'), specs = $('#hxSpecs');
   if (svg && specs) buildRing(svg, specs);
   const box = $('#hxCar');
-  const dust = new CarDust(box, $('#carCanvas'), $('#carImg'));
-  const ready = dust.init();
-  return { intro: () => ready.then(() => dust.intro()), image: $('#carImg') };
+  const cloud = new CarCloud(box, $('#carCanvas'), box.dataset.src);
+  const ready = cloud.init();
+  return {
+    intro: () => ready.then(() => cloud.intro()),
+    image: cloud.image,
+    setScroll: (p) => cloud.setScroll(p),
+  };
 }
