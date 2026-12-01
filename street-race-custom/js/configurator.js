@@ -268,7 +268,11 @@ export function initConfigurator({ isSoundOn }) {
       '',
       name ? `Meu nome é ${name}. Podem me passar um orçamento?` : 'Podem me passar um orçamento?',
     ].join('\n');
-    window.open(`https://wa.me/${WA}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
+    // plain link click (works where window.open is blocked, e.g. sandboxed previews)
+    const a = document.createElement('a');
+    a.href = `https://wa.me/${WA}?text=${encodeURIComponent(msg)}`;
+    a.target = '_blank'; a.rel = 'noopener';
+    document.body.appendChild(a); a.click(); a.remove();
   });
   $('#fModel').addEventListener('input', (e) => e.target.classList.remove('err'));
 
