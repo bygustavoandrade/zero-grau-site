@@ -1,7 +1,6 @@
 // Street Race Custom — page orchestration: smooth scroll, HUD (gear + km/h + tach),
-// text reveals, hero motion, horizontal portfolio, particle brands and the car configurator.
+// text reveals, hero motion, horizontal portfolio and particle brands.
 import { initBrands } from './particles.js';
-import { initConfigurator } from './configurator.js';
 import { rev } from './audio.js';
 import { initHero } from './hero.js';
 
@@ -250,7 +249,6 @@ addEventListener('resize', sizeProjects);
 initLenis();
 if (lenis) { const raf = (t) => { lenis.raf(t); requestAnimationFrame(raf); }; requestAnimationFrame(raf); }
 initBrands($('#brandGrid'));
-initConfigurator({ isSoundOn: () => soundOn });
 sizeProjects();
 requestAnimationFrame(frame);
 start();
