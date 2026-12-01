@@ -3,6 +3,7 @@
 import { initBrands } from './particles.js';
 import { initConfigurator } from './configurator.js';
 import { rev } from './audio.js';
+import { initHero } from './hero.js';
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -60,7 +61,6 @@ function splitChars(el, baseDelay = 0) {
   if (baseDelay) el.style.setProperty('--base', baseDelay + 'ms');
 }
 $$('[data-split]').forEach((el) => splitChars(el));
-$$('.ht-line').forEach((el, i) => { splitChars(el, i * 260 + 150); $$('.w', el).forEach((w) => { w.style.overflow = 'visible'; }); });
 
 /* manifesto: word-by-word light-up on scroll */
 const mani = $('#manifestoText');
@@ -140,23 +140,8 @@ document.addEventListener('click', (e) => {
   else target.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
 });
 
-/* ---------- custom cursor + magnetic + tilt ---------- */
+/* ---------- magnetic buttons + card tilt (normal mouse cursor) ---------- */
 if (fine && !reduce) {
-  document.documentElement.classList.add('has-cursor');
-  const cur = $('.cursor'), ring = $('.cursor-ring'), dot = $('.cursor-dot');
-  let mx = innerWidth / 2, my = innerHeight / 2, rx = mx, ry = my;
-  addEventListener('pointermove', (e) => { mx = e.clientX; my = e.clientY; }, { passive: true });
-  addEventListener('pointerdown', () => cur.classList.add('is-down'));
-  addEventListener('pointerup', () => cur.classList.remove('is-down'));
-  document.addEventListener('pointerover', (e) => cur.classList.toggle('is-hover', !!e.target.closest('a, button, [role=button], .bcell, input, select, label')));
-  const tick = () => {
-    rx = lerp(rx, mx, 0.2); ry = lerp(ry, my, 0.2);
-    ring.style.transform = `translate(${rx}px, ${ry}px)`;
-    dot.style.transform = `translate(${mx}px, ${my}px)`;
-    requestAnimationFrame(tick);
-  };
-  tick();
-
   $$('.magnetic').forEach((el) => {
     el.addEventListener('pointermove', (e) => {
       const r = el.getBoundingClientRect();
@@ -175,75 +160,10 @@ if (fine && !reduce) {
     });
     el.addEventListener('pointerleave', () => { el.style.transform = ''; });
   });
-
-  // hero car parallax
-  const hero = $('.hero'), heroImg = $('.hero-car img');
-  hero.addEventListener('pointermove', (e) => {
-    const x = e.clientX / innerWidth - 0.5, y = e.clientY / innerHeight - 0.5;
-    heroImg.style.setProperty('--mx', `${-x * 22}px`); heroImg.style.setProperty('--my', `${-y * 14}px`);
-  });
 }
 
-/* ---------- hero speed lines (canvas) ---------- */
-const speed = { v: 0 };
-function initSpeedlines() {
-  const cv = $('#speedlines'); if (!cv || reduce) return;
-  const ctx = cv.getContext('2d');
-  let W, H, dpr;
-  const N = innerWidth < 700 ? 60 : 140;
-  const P = Array.from({ length: N }, () => reset({}, true));
-  function reset(p, init) {
-    p.a = Math.random() * Math.PI * 2;
-    p.d = init ? Math.random() * 0.9 : Math.random() * 0.05;
-    p.s = 0.002 + Math.random() * 0.006;
-    p.c = Math.random() < 0.5 ? '196,248,42' : Math.random() < 0.6 ? '255,43,214' : '255,255,255';
-    p.w = Math.random() * 1.6 + 0.4;
-    return p;
-  }
-  const size = () => { dpr = Math.min(devicePixelRatio || 1, 2); W = cv.width = cv.offsetWidth * dpr; H = cv.height = cv.offsetHeight * dpr; };
-  size(); addEventListener('resize', size);
-  let visible = true;
-  new IntersectionObserver(([e]) => { visible = e.isIntersecting; }).observe(cv);
-  const draw = () => {
-    requestAnimationFrame(draw);
-    if (!visible) return;
-    ctx.clearRect(0, 0, W, H);
-    const cx = W / 2, cy = H * 0.42, R = Math.hypot(W, H) * 0.6;
-    const boost = 1 + Math.min(6, Math.abs(speed.v) * 0.06);
-    for (const p of P) {
-      p.d += p.s * boost * (0.4 + p.d * 2);
-      if (p.d > 1) reset(p);
-      const r1 = p.d * R, r0 = Math.max(0, r1 - (20 + p.d * 160) * dpr * (0.6 + boost * 0.3));
-      const ca = Math.cos(p.a), sa = Math.sin(p.a);
-      ctx.strokeStyle = `rgba(${p.c},${Math.min(0.55, p.d * 0.8)})`;
-      ctx.lineWidth = p.w * dpr * (0.5 + p.d);
-      ctx.beginPath(); ctx.moveTo(cx + ca * r0, cy + sa * r0 * 0.62); ctx.lineTo(cx + ca * r1, cy + sa * r1 * 0.62); ctx.stroke();
-    }
-  };
-  draw();
-}
-
-/* ---------- hero dial: rotates through the specialities ---------- */
-function initDial() {
-  const items = $$('#dialItems li');
-  const N = items.length, STEP = 8;
-  items.forEach((li, i) => li.style.setProperty('--n', i));
-  let c = 2;
-  const rel = (n, center) => ((n - center + 2 + N * 2) % N) - 2;
-  const place = (center, prevCenter) => {
-    items.forEach((li, n) => {
-      const r = rel(n, center);
-      const jumped = prevCenter !== undefined && rel(n, prevCenter) === -2 && r === 2;
-      if (jumped) { li.classList.add('jump'); void li.offsetWidth; }
-      li.style.setProperty('--a', `${r * STEP}deg`);
-      li.classList.toggle('on', r === 0);
-      li.classList.toggle('edge', Math.abs(r) === 2);
-      if (jumped) requestAnimationFrame(() => requestAnimationFrame(() => li.classList.remove('jump')));
-    });
-  };
-  place(c);
-  setTimeout(() => setInterval(() => { if (!document.hidden) { const p = c; c = (c + 1) % N; place(c, p); } }, 2200), 2500);
-}
+/* ---------- hero (disc, spec band, Eclipse in particles) ---------- */
+const hero = initHero();
 
 /* ---------- horizontal portfolio ---------- */
 const proj = $('.projects'), track = $('#projectsTrack');
@@ -266,7 +186,6 @@ function frame(now) {
   const y = scrollY, dt = Math.max(1, now - lastT);
   const v = ((y - lastY) / dt) * 1000; // px/s
   lastY = y; lastT = now;
-  speed.v = lerp(speed.v, v / 60, 0.15);
   const max = document.documentElement.scrollHeight - innerHeight;
   tach.style.transform = `scaleX(${max > 0 ? y / max : 0})`;
 
@@ -279,6 +198,7 @@ function frame(now) {
   const mid = innerHeight * 0.5;
   let cur = sections[0];
   for (const s of sections) { const r = s.getBoundingClientRect(); if (r.top <= mid) cur = s; }
+  document.body.classList.toggle('in-hero', cur.id === 'inicio');
   const g = cur.dataset.gear;
   if (g !== gear) {
     gear = g; gearEl.textContent = g; gearEl.classList.remove('shift'); void gearEl.offsetWidth; gearEl.classList.add('shift');
@@ -317,7 +237,7 @@ async function runLoader() {
   const loader = $('#loader');
   const lights = $$('.lights span');
   const pct = $('#loaderPct'), txt = $('#loaderTxt');
-  const heroImg = $('.hero-car img');
+  const heroImg = hero.image;
   const assets = Promise.all([
     document.fonts ? document.fonts.ready : Promise.resolve(),
     heroImg.decode ? heroImg.decode().catch(() => {}) : Promise.resolve(),
@@ -344,6 +264,7 @@ async function runLoader() {
   document.body.classList.remove('is-loading');
   document.body.classList.add('is-ready');
   scrambleTargets.forEach((el) => { if (el.getBoundingClientRect().top < innerHeight) { scramble(el, 900); } });
+  hero.intro();
   setTimeout(() => loader.remove(), 1000);
 }
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -353,8 +274,6 @@ window.addEventListener('load', sizeProjects);
 addEventListener('resize', sizeProjects);
 initLenis();
 if (lenis) { const raf = (t) => { lenis.raf(t); requestAnimationFrame(raf); }; requestAnimationFrame(raf); }
-initSpeedlines();
-initDial();
 initBrands($('#brandGrid'));
 initConfigurator({ isSoundOn: () => soundOn });
 sizeProjects();

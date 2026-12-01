@@ -26,20 +26,21 @@ O site é estático (sem build), mas precisa de um servidor local, porque o conf
 ## O que tem no site
 
 - **Loader**: luzes de largada (5 luzes vermelhas → apagam → GO!).
-- **Hero**: "CONSTRUÍMOS MÁQUINAS." com letras animadas, linhas de velocidade, piso neon, foto da M2 com parallax e um dial com as 5 especialidades que gira sozinho.
+- **Hero** (inspirado na referência da Tesla): título ECLIPSE em painel de vidro, o Eclipse 450 cv recortado em cima dele, disco iluminado e faixa curva com as 5 especialidades. O carro é feito de partículas: monta ao carregar, se desintegra com o vento a cada ~9 s (ou ao clicar) e se reconstrói; as partículas desviam do mouse.
 - **HUD do "game"**: barra de giro (progresso da rolagem), marcha atual (cada seção é uma marcha) e km/h conforme a velocidade da rolagem.
 - **Serviços**: cards com spotlight e tilt; o escapamento em inox é o destaque, com botão "Ouvir o ronco" (som sintetizado no navegador, sem arquivos de áudio).
-- **Projeto vitrine**: Eclipse 450 cv desenhado em neon conforme a rolagem.
+- **Projeto vitrine**: contorno do Eclipse (traçado da própria foto) desenhado em neon conforme a rolagem.
 - **Portfólio**: galeria com rolagem horizontal (arrastar no celular).
 - **Marcas**: logos que se montam com partículas e se desintegram ao passar o mouse/tocar.
 - **Monte o seu carro**: pinta a foto real da M2 (11 cores × brilho, metálico, fosco e camaleão), muda a cor dos faróis, escolhe motor, escape (com som), suspensão e extras; os atributos mudam como num jogo e o build vai pronto para o WhatsApp.
 - **Avaliações** (5,0 no Google), **localização** com mapa e **CTA final**.
-- Botão de WhatsApp fixo, som opcional (botão SOM), cursor de mira, botões magnéticos, rolagem suave (Lenis).
+- Botão de WhatsApp fixo, som opcional (botão SOM), botões magnéticos, rolagem suave (Lenis).
+- Tipografia: Unbounded (títulos), Michroma (rótulos) e Manrope (texto); o logo segue em Saira itálico. Cores: preto, grafite, prata e o verde-limão do logo.
 
 ## Para revisar antes de publicar
 
 - **Fotos do portfólio**: as legendas (BMW M2, BMW E46, Volvo V40) são genéricas; troque pelo serviço feito em cada carro.
-- **Projeto vitrine**: não havia foto do Eclipse, por isso ele aparece em desenho neon. Com uma foto, dá para colocar a imagem real.
+- **Foto do Eclipse (`assets/img/eclipse-450cv.webp`)**: é um recorte de uma foto de evento enviada como referência, não do carro da oficina, e a pintura é a do filme. Antes de publicar, troque por uma foto do Eclipse da Street Race (vista 3/4 lateral, fundo removido, mesmo nome de arquivo) — as partículas e o contorno da vitrine se ajustam sozinhos à nova imagem (o contorno precisa ser traçado de novo).
 - **Avaliações**: o site mostra os 4 pontos que os clientes elogiam, sem inventar depoimentos. Com autorização, dá para colocar comentários reais do Google.
 - **Atributos do configurador** (potência, ronco etc.) são uma escala ilustrativa, não números de dinamômetro.
 

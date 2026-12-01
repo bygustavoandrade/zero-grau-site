@@ -8,12 +8,12 @@
   <meta name="theme-color" content="#060608" />
   <meta property="og:title" content="Street Race Custom — Construímos máquinas." />
   <meta property="og:description" content="Alta performance e customização automotiva em Pedra de Guaratiba, Zona Oeste do Rio." />
-  <meta property="og:image" content="assets/img/bmw-m2-roxo.webp" />
+  <meta property="og:image" content="assets/img/eclipse-450cv.webp" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=Saira:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Michroma&family=Manrope:wght@400;500;600;700;800&family=Saira:ital,wght@1,800;1,900&family=Unbounded:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/style.css" />
-  <link rel="preload" as="image" href="assets/img/bmw-m2-roxo.webp" />
+  <link rel="preload" as="image" href="assets/img/eclipse-450cv.webp" />
 </head>
 <body class="is-loading">
 
@@ -28,7 +28,6 @@
 
   <!-- ============ HUD fixo ============ -->
   <div class="tach" aria-hidden="true"><div class="tach-fill" id="tachFill"></div><div class="tach-ticks"></div></div>
-  <div class="cursor" aria-hidden="true"><span class="cursor-ring"></span><span class="cursor-dot"></span></div>
 
   <header class="nav" id="nav">
     <a class="brand" href="#inicio" aria-label="Street Race Custom — início">
@@ -69,73 +68,42 @@
 
   <main>
     <!-- ============ HERO ============ -->
-    <section class="hero" id="inicio" data-gear="N">
-      <canvas class="speedlines" id="speedlines" aria-hidden="true"></canvas>
-      <div class="hero-floor" aria-hidden="true"></div>
-      <div class="hero-glow" aria-hidden="true"></div>
+    <section class="hx" id="inicio" data-gear="N">
+      <div class="hx-in">
+        <svg class="hx-ring" id="hxRing" viewBox="0 0 1440 940" aria-hidden="true"></svg>
 
-      <div class="hero-meta hud">
-        <p data-scramble>/// Oficina de alta performance</p>
-        <p data-scramble>Pedra de Guaratiba — Rio de Janeiro</p>
-      </div>
-      <div class="hero-meta hero-meta-r hud">
-        <p data-scramble>★★★★★ 5,0 no Google</p>
-        <p data-scramble>Est. da Matriz, 6906</p>
-      </div>
+        <div class="hx-dots hx-dots-l" aria-hidden="true"><i></i><i></i><i class="on"></i><i></i></div>
+        <div class="hx-dots hx-dots-r" aria-hidden="true"><i></i><i class="on"></i><i></i><i></i></div>
 
-      <h1 class="hero-title" aria-label="Construímos máquinas.">
-        <span class="ht-line ht-outline" aria-hidden="true">CONSTRUÍMOS</span>
-        <span class="ht-line ht-fill" aria-hidden="true">MÁQUINAS<em>.</em></span>
-      </h1>
+        <div class="hx-panel">
+          <p class="hx-kicker">Projeto vitrine &nbsp;/&nbsp; Mitsubishi Eclipse</p>
+          <h1 class="hx-title" aria-label="Eclipse — Street Race Custom">ECLIPSE</h1>
+        </div>
 
-      <div class="hero-stage">
-        <div class="hero-side hero-side-l">
-          <p class="hero-lede">Performance, estética e personalidade. A gente pega o seu carro e devolve uma <strong>máquina</strong>.</p>
-          <div class="hero-ctas">
+        <div class="hx-car" id="hxCar">
+          <canvas id="carCanvas" aria-hidden="true"></canvas>
+          <img class="hx-car-img" id="carImg" src="assets/img/eclipse-450cv.webp" alt="Mitsubishi Eclipse verde-limão estilo Velozes e Furiosos, projeto de 450 cv" width="867" height="387" />
+          <span class="hx-shadow" aria-hidden="true"></span>
+        </div>
+
+        <div class="hx-copy">
+          <h2 class="hx-tag">Construímos máquinas.</h2>
+          <p class="hx-lede">Eclipse estilo <em>Velozes e Furiosos</em> com 450 cv, feito no nosso galpão em Pedra de Guaratiba. O próximo pode ser o seu.</p>
+          <div class="hx-ctas">
             <a class="btn btn-lime magnetic" data-wa="Olá, Street Race Custom! Quero transformar meu carro. Podemos conversar?" href="#" target="_blank" rel="noopener" data-rev><span>Fazer orçamento</span><i class="arrow" aria-hidden="true">→</i></a>
-            <a class="btn btn-ghost magnetic" href="#monte"><span>Monte o seu carro</span><i class="arrow" aria-hidden="true">↘</i></a>
+            <a class="btn btn-ghost magnetic" href="#monte"><span>Monte o seu carro</span></a>
           </div>
         </div>
 
-        <figure class="hero-car" id="heroCar">
-          <div class="hero-car-inner">
-            <img src="assets/img/bmw-m2-roxo.webp" alt="BMW M2 roxa com faróis acesos dentro do galpão da Street Race Custom" width="608" height="836" />
-            <span class="scan" aria-hidden="true"></span>
-          </div>
-          <span class="corner c-tl" aria-hidden="true"></span><span class="corner c-tr" aria-hidden="true"></span>
-          <span class="corner c-bl" aria-hidden="true"></span><span class="corner c-br" aria-hidden="true"></span>
-          <figcaption class="hud">
-            <span>BUILD 001 · BMW M2</span>
-            <span class="rec"><i></i> AO VIVO DO GALPÃO</span>
-          </figcaption>
-        </figure>
-
-        <ul class="hero-side hero-side-r hud" aria-label="Destaques">
-          <li><small>Projeto vitrine</small><b>450 CV</b><i style="--v:.95"></i></li>
-          <li><small>Especialidade</small><b>BMW · AUDI · VW</b><i style="--v:.8"></i></li>
-          <li><small>Carro-chefe</small><b>ESCAPE INOX</b><i style="--v:1"></i></li>
-        </ul>
-      </div>
-
-      <div class="dial" id="dial" aria-label="Especialidades">
-        <div class="dial-arc" aria-hidden="true"></div>
-        <ol class="dial-items" id="dialItems">
-          <li style="--a:-16deg"><b>01</b><span>Motor turbo<br>& aspirado</span></li>
-          <li style="--a:-8deg"><b>02</b><span>Remap</span></li>
-          <li style="--a:0deg" class="on"><b>03</b><span>Escape<br>em inox</span></li>
-          <li style="--a:8deg"><b>04</b><span>Suspensão &<br>rebaixamento</span></li>
-          <li style="--a:16deg"><b>05</b><span>Pintura, funilaria<br>& 3D</span></li>
+        <ol class="hx-specs" id="hxSpecs" aria-label="Especialidades">
+          <li data-ic="turbo"><b>01</b><span>Preparação<br>turbo</span></li>
+          <li data-ic="chip"><b>02</b><span>Remap<br>de central</span></li>
+          <li data-ic="gauge" class="hot"><b>03</b><span><strong data-count="450">0</strong> CV<br>no projeto vitrine</span></li>
+          <li data-ic="exhaust"><b>04</b><span>Escape<br>em inox</span></li>
+          <li data-ic="spring"><b>05</b><span>Suspensão<br>e pintura</span></li>
         </ol>
       </div>
-
     </section>
-
-    <!-- ============ TICKER ============ -->
-    <div class="ticker" aria-hidden="true">
-      <div class="ticker-track">
-        <span>Preparação turbo</span><b>✦</b><span>Motor aspirado</span><b>✦</b><span>Remap</span><b>✦</b><span>Escapamento em inox</span><b>✦</b><span>Suspensão</span><b>✦</b><span>Rebaixamento</span><b>✦</b><span>Pintura</span><b>✦</b><span>Funilaria</span><b>✦</b><span>Impressão 3D</span><b>✦</b>
-      </div>
-    </div>
 
     <!-- ============ MANIFESTO + NÚMEROS ============ -->
     <section class="manifesto" id="manifesto" data-gear="1">
@@ -218,25 +186,23 @@
     <section class="showcase" id="vitrine" data-gear="3">
       <div class="showcase-bg" aria-hidden="true">ECLIPSE</div>
       <div class="showcase-art">
-        <svg class="lineart" id="lineart" viewBox="0 0 800 300" aria-hidden="true">
+        <svg class="lineart" id="lineart" viewBox="-10 -10 887 420" aria-hidden="true">
           <defs>
-            <linearGradient id="lg" x1="0" x2="1"><stop offset="0" stop-color="#c4f82a"/><stop offset=".55" stop-color="#ff2bd6"/><stop offset="1" stop-color="#8b3dff"/></linearGradient>
-            <filter id="glow" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+            <linearGradient id="lg" x1="0" x2="1"><stop offset="0" stop-color="#e6e9ee"/><stop offset=".55" stop-color="#b8e62a"/><stop offset="1" stop-color="#b8e62a"/></linearGradient>
+            <filter id="glow" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
           </defs>
-          <g fill="none" stroke="url(#lg)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" filter="url(#glow)">
-            <path class="draw" pathLength="1" d="M40 212 L52 182 Q60 168 92 164 L210 150 Q250 116 330 96 Q400 80 470 92 Q540 104 600 140 L700 154 Q748 162 760 186 L766 210 Q768 220 752 222 L700 222"/>
-            <path class="draw" pathLength="1" d="M594 222 L262 222"/>
-            <path class="draw" pathLength="1" d="M156 222 L58 222 Q40 222 40 212"/>
-            <path class="draw" pathLength="1" d="M262 108 Q320 100 380 102 L392 146 L236 150 Q244 128 262 108Z"/>
-            <path class="draw" pathLength="1" d="M404 102 Q470 104 528 134 L540 146 L414 146Z"/>
-            <path class="draw" pathLength="1" d="M210 150 L640 146 M70 192 L140 186 M660 176 L742 178"/>
-            <path class="draw" pathLength="1" d="M300 186 L520 184" opacity=".6"/>
+          <g fill="none" stroke="url(#lg)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" filter="url(#glow)">
+            <path class="draw body" pathLength="1" d="M614.0 384.0L587.0 384.2L552.0 381.2L480.0 371.2L469.0 369.1L464.0 366.1L426.0 378.1L412.0 379.1L393.0 376.2L380.0 372.0L368.1 364.0L352.1 344.0L342.6 325.0L337.0 319.3L321.0 324.1L312.0 324.2L197.0 292.5L109.0 271.5L79.0 266.3L64.8 280.0L55.0 281.2L47.1 280.0L35.9 269.0L24.7 246.0L8.9 244.0L3.8 228.0L1.8 196.0L5.7 184.0L3.9 167.0L4.8 136.0L16.8 103.0L23.0 93.8L31.0 87.0L42.0 81.9L88.0 75.5L149.0 33.9L163.0 26.8L183.1 20.0L234.0 11.8L268.0 10.8L271.0 7.0L279.0 4.8L318.0 1.8L379.0 1.8L393.8 5.0L399.0 9.6L409.0 13.5L453.0 22.9L476.0 32.0L522.0 54.0L543.8 66.0L555.0 74.8L562.2 75.0L573.4 81.0L579.0 88.7L589.0 93.6L596.0 95.6L653.0 100.9L686.0 108.9L756.0 134.9L772.0 142.0L794.0 154.9L819.0 186.8L829.0 193.0L837.0 202.0L838.2 217.0L835.5 251.0L836.4 258.0L839.3 263.0L862.2 283.0L864.1 293.0L861.0 300.0L849.0 312.0L842.0 315.2L835.0 317.2L808.0 316.2L746.0 339.4L732.0 348.0L707.0 358.9L707.0 366.0L703.0 369.0L614.0 384.0Z"/>
+            <path class="draw detail" pathLength="1" d="M362.0 122.2L330.7 120.0L276.8 43.0L274.7 38.0L276.0 34.7L284.0 30.9L297.0 28.7L347.0 23.5L397.0 22.0L447.0 23.9L455.8 27.0L459.0 32.3L467.5 37.0L521.0 62.3L549.5 82.0L528.8 87.0L528.1 91.0L536.0 96.0L530.0 98.3L469.0 108.3L411.0 112.7L362.0 122.2Z"/>
+            <path class="draw detail" pathLength="1" d="M267.0 115.3L237.0 114.5L202.0 109.3L146.0 97.4L143.3 94.0L155.0 68.9L170.9 62.0L170.9 56.0L164.7 51.0L170.0 40.0L199.0 32.7L216.0 32.7L233.0 36.9L248.0 44.6L263.4 61.0L276.5 80.0L276.7 83.0L262.7 92.0L264.0 94.1L272.0 95.1L272.0 106.7L279.2 111.0L272.0 110.5L267.0 115.3Z"/>
+            <path class="draw detail" pathLength="1" d="M129.0 97.3L102.0 91.5L94.0 87.8L92.8 85.0L134.0 56.9L150.0 49.7L132.1 94.0L129.0 97.3Z"/>
+            <path class="draw detail" pathLength="1" d="M709.0 182.1L698.0 182.3L690.3 179.0L685.1 173.0L685.3 167.0L681.3 161.0L686.0 155.9L701.0 156.3L716.0 154.2L718.1 152.0L717.0 148.0L704.0 139.3L698.0 137.9L695.0 127.6L711.0 130.5L717.0 126.2L745.0 134.9L778.0 150.3L779.6 152.0L778.2 159.0L785.0 161.0L775.0 166.6L768.0 149.1L749.0 149.5L740.0 145.7L735.0 150.0L726.8 152.0L726.2 156.0L751.0 166.9L754.7 171.0L754.6 175.0L709.0 182.1Z"/>
+            <path class="draw detail" pathLength="1" d="M423.0 375.1L392.0 373.1L374.7 364.0L387.0 367.4L401.0 367.5L416.0 361.2L428.0 347.5L437.3 321.0L437.5 288.0L430.1 259.0L418.4 238.0L401.0 221.4L386.0 215.6L371.0 216.9L357.8 224.0L348.9 234.0L342.9 245.0L337.7 265.0L336.5 286.0L341.4 315.0L339.0 316.5L335.9 315.0L336.4 304.0L330.7 295.0L327.5 277.0L326.7 229.0L331.9 210.0L338.0 198.8L358.0 185.5L378.0 182.7L406.0 191.3L432.0 212.6L446.0 234.0L446.7 260.0L459.3 310.0L462.4 357.0L460.0 359.4L451.0 360.0L437.0 370.7L423.0 375.1Z"/>
+            <path class="draw detail" pathLength="1" d="M639.0 310.1L629.0 310.1L621.0 305.6L604.0 306.3L599.0 303.1L590.8 293.0L586.3 283.0L585.4 270.0L590.0 266.7L603.0 264.5L626.0 262.5L644.2 264.0L647.1 269.0L649.5 282.0L648.5 306.0L646.0 309.5L639.0 310.1Z"/>
+            <path class="draw rim" pathLength="1" d="M54.0 270.1L45.0 270.2L39.0 267.0L32.7 258.0L27.9 245.0L24.6 231.0L26.0 225.3L31.6 226.0L34.0 235.0L41.0 237.0L42.1 235.0L35.6 228.0L36.4 224.0L42.0 217.0L30.7 204.0L29.6 195.0L32.0 191.9L36.1 193.0L47.0 208.0L55.0 209.8L61.3 219.0L70.1 226.0L69.0 232.4L58.6 234.0L63.4 259.0L59.0 267.2L54.0 270.1Z"/>
+            <path class="draw rim" pathLength="1" d="M403.0 364.1L385.0 363.3L372.0 357.1L357.7 343.0L347.8 325.0L341.9 307.0L342.4 298.0L345.0 297.2L349.0 299.9L351.3 295.0L355.0 294.0L363.0 304.2L372.7 291.0L371.6 288.0L353.0 276.0L348.9 271.0L347.8 261.0L355.0 256.3L357.6 257.0L361.0 264.0L376.0 272.4L380.0 279.9L388.0 275.0L395.0 274.8L410.0 284.0L431.0 286.7L434.0 289.0L433.0 295.6L428.0 298.4L412.0 299.4L404.0 297.9L398.0 293.7L392.1 295.0L394.0 302.9L402.0 302.7L405.0 304.3L410.8 319.0L419.3 333.0L427.0 334.9L429.0 337.0L425.1 347.0L418.7 355.0L403.0 364.1Z"/>
           </g>
-          <g class="wheels" fill="none" stroke="url(#lg)" stroke-width="2.4" filter="url(#glow)">
-            <g class="wheel" style="transform-origin:209px 222px"><circle class="draw" pathLength="1" cx="209" cy="222" r="46"/><circle cx="209" cy="222" r="30" opacity=".7"/><path d="M209 192v60M179 222h60M188 201l42 42M230 201l-42 42" opacity=".55"/></g>
-            <g class="wheel" style="transform-origin:647px 222px"><circle class="draw" pathLength="1" cx="647" cy="222" r="46"/><circle cx="647" cy="222" r="30" opacity=".7"/><path d="M647 192v60M617 222h60M626 201l42 42M668 201l-42 42" opacity=".55"/></g>
-          </g>
-          <path class="ground" d="M0 270 H800" stroke="rgba(255,255,255,.18)" stroke-dasharray="2 8"/>
+          <path class="ground" d="M-10 400 H877" stroke="rgba(255,255,255,.18)" stroke-dasharray="2 8"/>
         </svg>
       </div>
       <div class="showcase-info">
