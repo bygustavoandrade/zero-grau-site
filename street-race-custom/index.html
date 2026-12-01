@@ -1,0 +1,490 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Street Race Custom — Construímos máquinas.</title>
+  <meta name="description" content="Street Race Custom: oficina de alta performance e customização automotiva em Pedra de Guaratiba, Rio de Janeiro. Preparação de motor, remap, escapamento em inox, suspensão, pintura, funilaria e peças em impressão 3D. Orçamento pelo WhatsApp (21) 99717-4825." />
+  <meta name="theme-color" content="#060608" />
+  <meta property="og:title" content="Street Race Custom — Construímos máquinas." />
+  <meta property="og:description" content="Alta performance e customização automotiva em Pedra de Guaratiba, Zona Oeste do Rio." />
+  <meta property="og:image" content="assets/img/bmw-m2-roxo.webp" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=Saira:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="preload" as="image" href="assets/img/bmw-m2-roxo.webp" />
+</head>
+<body class="is-loading">
+
+  <!-- ============ LOADER: luzes de largada ============ -->
+  <div id="loader" aria-hidden="true">
+    <div class="lights">
+      <span></span><span></span><span></span><span></span><span></span>
+    </div>
+    <p class="loader-txt hud"><span id="loaderTxt">Aquecendo motor</span> <b id="loaderPct">0%</b></p>
+    <p class="loader-go">GO!</p>
+  </div>
+
+  <!-- ============ HUD fixo ============ -->
+  <div class="tach" aria-hidden="true"><div class="tach-fill" id="tachFill"></div><div class="tach-ticks"></div></div>
+  <div class="cursor" aria-hidden="true"><span class="cursor-ring"></span><span class="cursor-dot"></span></div>
+
+  <header class="nav" id="nav">
+    <a class="brand" href="#inicio" aria-label="Street Race Custom — início">
+      <span class="brand-flag" aria-hidden="true"></span>
+      <span class="brand-txt"><span class="brand-1">STREET RACE</span><span class="brand-2">CUSTOM</span></span>
+    </a>
+    <nav class="nav-links" aria-label="Principal">
+      <a href="#servicos">Serviços</a>
+      <a href="#projetos">Projetos</a>
+      <a href="#marcas">Marcas</a>
+      <a href="#monte" class="nav-hot">Monte o seu</a>
+      <a href="#avaliacoes">Avaliações</a>
+      <a href="#local">Local</a>
+    </nav>
+    <div class="nav-right">
+      <button class="sound hud" id="soundBtn" type="button" aria-pressed="false" title="Som do motor">
+        <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span>SOM <b id="soundState">OFF</b></span>
+      </button>
+      <a class="btn btn-lime btn-sm magnetic" data-wa="Olá, Street Race Custom! Quero fazer um orçamento." href="#" target="_blank" rel="noopener"><span>Orçamento</span></a>
+      <button class="burger" id="burger" type="button" aria-label="Abrir menu" aria-expanded="false"><span></span><span></span></button>
+    </div>
+  </header>
+
+  <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+    <a href="#servicos">Serviços</a><a href="#projetos">Projetos</a><a href="#marcas">Marcas</a><a href="#monte">Monte o seu</a><a href="#avaliacoes">Avaliações</a><a href="#local">Local</a>
+    <a class="btn btn-lime" data-wa="Olá, Street Race Custom! Quero fazer um orçamento." href="#" target="_blank" rel="noopener"><span>Orçamento no WhatsApp</span></a>
+  </div>
+
+  <aside class="gearbox hud" aria-hidden="true">
+    <div class="gear"><small>MARCHA</small><b id="gear">N</b></div>
+    <div class="speed"><b id="kmh">000</b><small>KM/H</small></div>
+  </aside>
+
+  <a class="wa-fab magnetic" data-wa="Olá, Street Race Custom! Vim pelo site e quero um orçamento." href="#" target="_blank" rel="noopener" aria-label="Orçamento pelo WhatsApp (21) 99717-4825">
+    <svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><path fill="currentColor" d="M16 3C8.8 3 3 8.7 3 15.8c0 2.5.7 4.9 2 6.9L3.2 29l6.5-1.7c1.9 1 4.1 1.6 6.3 1.6 7.2 0 13-5.7 13-12.8S23.2 3 16 3zm0 23.6c-2 0-3.9-.5-5.6-1.5l-.4-.2-3.9 1 1-3.7-.3-.4c-1.1-1.7-1.7-3.7-1.7-5.8C5.1 9.9 10 5.2 16 5.2s10.9 4.7 10.9 10.6S22 26.6 16 26.6z"/><path fill="currentColor" d="M22.1 18.6c-.3-.2-2-1-2.3-1.1-.3-.1-.5-.2-.7.2-.2.3-.9 1.1-1.1 1.3-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.7-1.7-1-.9-1.7-2-1.9-2.3-.2-.3 0-.5.2-.7l.5-.6c.2-.2.2-.3.3-.6.1-.2 0-.4 0-.6l-1-2.5c-.3-.7-.6-.6-.8-.6h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.3 1.4 3.5c.2.2 2.4 3.7 5.9 5.1 2.9 1.1 3.5.9 4.1.8.6-.1 2-.8 2.3-1.6.3-.8.3-1.5.2-1.6-.1-.2-.3-.3-.6-.4z"/></svg>
+    <span class="wa-fab-txt"><small>Orçamento</small>(21) 99717-4825</span>
+  </a>
+
+  <main>
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="inicio" data-gear="N">
+      <canvas class="speedlines" id="speedlines" aria-hidden="true"></canvas>
+      <div class="hero-floor" aria-hidden="true"></div>
+      <div class="hero-glow" aria-hidden="true"></div>
+
+      <div class="hero-meta hud">
+        <p data-scramble>/// Oficina de alta performance</p>
+        <p data-scramble>Pedra de Guaratiba — Rio de Janeiro</p>
+      </div>
+      <div class="hero-meta hero-meta-r hud">
+        <p data-scramble>★★★★★ 5,0 no Google</p>
+        <p data-scramble>Est. da Matriz, 6906</p>
+      </div>
+
+      <h1 class="hero-title" aria-label="Construímos máquinas.">
+        <span class="ht-line ht-outline" aria-hidden="true">CONSTRUÍMOS</span>
+        <span class="ht-line ht-fill" aria-hidden="true">MÁQUINAS<em>.</em></span>
+      </h1>
+
+      <div class="hero-stage">
+        <div class="hero-side hero-side-l">
+          <p class="hero-lede">Performance, estética e personalidade. A gente pega o seu carro e devolve uma <strong>máquina</strong>.</p>
+          <div class="hero-ctas">
+            <a class="btn btn-lime magnetic" data-wa="Olá, Street Race Custom! Quero transformar meu carro. Podemos conversar?" href="#" target="_blank" rel="noopener" data-rev><span>Fazer orçamento</span><i class="arrow" aria-hidden="true">→</i></a>
+            <a class="btn btn-ghost magnetic" href="#monte"><span>Monte o seu carro</span><i class="arrow" aria-hidden="true">↘</i></a>
+          </div>
+        </div>
+
+        <figure class="hero-car" id="heroCar">
+          <div class="hero-car-inner">
+            <img src="assets/img/bmw-m2-roxo.webp" alt="BMW M2 roxa com faróis acesos dentro do galpão da Street Race Custom" width="608" height="836" />
+            <span class="scan" aria-hidden="true"></span>
+          </div>
+          <span class="corner c-tl" aria-hidden="true"></span><span class="corner c-tr" aria-hidden="true"></span>
+          <span class="corner c-bl" aria-hidden="true"></span><span class="corner c-br" aria-hidden="true"></span>
+          <figcaption class="hud">
+            <span>BUILD 001 · BMW M2</span>
+            <span class="rec"><i></i> AO VIVO DO GALPÃO</span>
+          </figcaption>
+        </figure>
+
+        <ul class="hero-side hero-side-r hud" aria-label="Destaques">
+          <li><small>Projeto vitrine</small><b>450 CV</b><i style="--v:.95"></i></li>
+          <li><small>Especialidade</small><b>BMW · AUDI · VW</b><i style="--v:.8"></i></li>
+          <li><small>Carro-chefe</small><b>ESCAPE INOX</b><i style="--v:1"></i></li>
+        </ul>
+      </div>
+
+      <div class="dial" id="dial" aria-label="Especialidades">
+        <div class="dial-arc" aria-hidden="true"></div>
+        <ol class="dial-items" id="dialItems">
+          <li style="--a:-16deg"><b>01</b><span>Motor turbo<br>& aspirado</span></li>
+          <li style="--a:-8deg"><b>02</b><span>Remap</span></li>
+          <li style="--a:0deg" class="on"><b>03</b><span>Escape<br>em inox</span></li>
+          <li style="--a:8deg"><b>04</b><span>Suspensão &<br>rebaixamento</span></li>
+          <li style="--a:16deg"><b>05</b><span>Pintura, funilaria<br>& 3D</span></li>
+        </ol>
+      </div>
+
+    </section>
+
+    <!-- ============ TICKER ============ -->
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker-track">
+        <span>Preparação turbo</span><b>✦</b><span>Motor aspirado</span><b>✦</b><span>Remap</span><b>✦</b><span>Escapamento em inox</span><b>✦</b><span>Suspensão</span><b>✦</b><span>Rebaixamento</span><b>✦</b><span>Pintura</span><b>✦</b><span>Funilaria</span><b>✦</b><span>Impressão 3D</span><b>✦</b>
+      </div>
+    </div>
+
+    <!-- ============ MANIFESTO + NÚMEROS ============ -->
+    <section class="manifesto" id="manifesto" data-gear="1">
+      <p class="eyebrow hud" data-scramble>/// 00 — Quem somos</p>
+      <p class="manifesto-text" id="manifestoText">Aqui não tem carro comum. Tem projeto. Diagnóstico preciso, prazo cumprido, galpão limpo e orçamento justo — do primeiro parafuso ao último acerto, cada máquina sai daqui com mais performance, mais presença e a cara do dono.</p>
+      <div class="stats">
+        <div class="stat"><b data-count="450">0</b><span class="u">cv</span><p>no projeto vitrine: Eclipse estilo <em>Velozes e Furiosos</em></p></div>
+        <div class="stat"><b data-count="5" data-dec="1">0</b><span class="u">★</span><p>nota no Google, com elogios ao diagnóstico e ao prazo</p></div>
+        <div class="stat"><b data-count="7" data-pad="2">0</b><span class="u">esp.</span><p>especialidades sob o mesmo teto, do motor à pintura</p></div>
+        <div class="stat"><b class="txt">INOX</b><p>o carro-chefe da casa: escapamentos sob medida</p></div>
+      </div>
+    </section>
+
+    <!-- ============ SERVIÇOS ============ -->
+    <section class="services" id="servicos" data-gear="2">
+      <header class="sec-head">
+        <p class="eyebrow hud" data-scramble>/// 01 — Serviços</p>
+        <h2 class="sec-title" data-split>O que a gente <span class="lime">constrói</span></h2>
+        <p class="sec-sub">Especialistas em BMW, Audi e VW, abertos a qualquer máquina com potencial.</p>
+      </header>
+      <div class="svc-grid">
+        <article class="svc svc-hero reveal" data-tilt>
+          <span class="badge hud">Carro-chefe</span>
+          <span class="svc-n hud">01</span>
+          <svg class="svc-ic" viewBox="0 0 48 48" aria-hidden="true"><path d="M4 22h18l6-4h10M4 30h18l6 4h10"/><ellipse cx="40" cy="26" rx="4" ry="9"/><ellipse cx="40" cy="26" rx="2" ry="5"/></svg>
+          <h3>Escapamento em inox</h3>
+          <p>Sistemas sob medida em aço inox: ronco encorpado, fluxo livre e acabamento de vitrine. É o serviço que mais sai do nosso galpão.</p>
+          <ul class="chips"><li>Full inox</li><li>Downpipe</li><li>Válvula</li><li>Ponteiras</li></ul>
+          <div class="svc-actions">
+            <a class="svc-cta" data-wa="Olá! Quero um orçamento de escapamento em inox." href="#" target="_blank" rel="noopener">Orçar escapamento <i>→</i></a>
+            <button class="listen hud" type="button" data-sound="full"><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Ouvir o ronco</button>
+          </div>
+          <div class="wave" aria-hidden="true"><span class="wave-word">INOX</span><div class="wave-bars"></div></div>
+          <div class="heat" aria-hidden="true"></div>
+        </article>
+        <article class="svc reveal" data-tilt>
+          <span class="svc-n hud">02</span>
+          <svg class="svc-ic" viewBox="0 0 48 48" aria-hidden="true"><circle cx="20" cy="26" r="12"/><circle cx="20" cy="26" r="5"/><path d="M20 14V8h18v10h-6M32 18v8"/><path d="M14 20l12 12M26 20L14 32" opacity=".5"/></svg>
+          <h3>Preparação de motor</h3>
+          <p>Projetos turbo e aspirados, do diagnóstico à montagem, com acerto pensado para o seu uso — rua ou pista.</p>
+          <ul class="chips"><li>Turbo</li><li>Aspirado</li><li>Montagem</li></ul>
+          <a class="svc-cta" data-wa="Olá! Quero um orçamento de preparação de motor." href="#" target="_blank" rel="noopener">Orçar preparação <i>→</i></a>
+        </article>
+        <article class="svc reveal" data-tilt>
+          <span class="svc-n hud">03</span>
+          <svg class="svc-ic" viewBox="0 0 48 48" aria-hidden="true"><rect x="12" y="12" width="24" height="24" rx="2"/><rect x="18" y="18" width="12" height="12"/><path d="M18 6v6M24 6v6M30 6v6M18 36v6M24 36v6M30 36v6M6 18h6M6 24h6M6 30h6M36 18h6M36 24h6M36 30h6"/></svg>
+          <h3>Remap</h3>
+          <p>Reprogramação da central para liberar potência e torque com segurança, respeitando os limites do seu motor.</p>
+          <ul class="chips"><li>Stage 1</li><li>Stage 2</li><li>Pops & bangs</li></ul>
+          <a class="svc-cta" data-wa="Olá! Quero um orçamento de remap." href="#" target="_blank" rel="noopener">Orçar remap <i>→</i></a>
+        </article>
+        <article class="svc reveal" data-tilt>
+          <span class="svc-n hud">04</span>
+          <svg class="svc-ic" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4v6M24 38v6"/><path d="M16 12h16l-16 4h16l-16 4h16l-16 4h16l-16 4h16l-16 4h16"/></svg>
+          <h3>Suspensão & rebaixamento</h3>
+          <p>Molas, rosca ou ar: a altura certa e o acerto que o seu carro pede, sem abrir mão da dirigibilidade.</p>
+          <ul class="chips"><li>Rosca</li><li>A ar</li><li>Molas</li></ul>
+          <a class="svc-cta" data-wa="Olá! Quero um orçamento de suspensão/rebaixamento." href="#" target="_blank" rel="noopener">Orçar suspensão <i>→</i></a>
+        </article>
+        <article class="svc reveal" data-tilt>
+          <span class="svc-n hud">05</span>
+          <svg class="svc-ic" viewBox="0 0 48 48" aria-hidden="true"><path d="M10 18h20v8H10z"/><path d="M30 20h6l4-4M30 24h6l4 4"/><path d="M16 26v14h6V26"/><path d="M40 10l2-2M42 16h3M40 22l2 2" opacity=".6"/></svg>
+          <h3>Pintura & funilaria</h3>
+          <p>Da correção de lataria à pintura completa, com cor e acabamento que fazem a rua inteira olhar.</p>
+          <ul class="chips"><li>Pintura</li><li>Funilaria</li><li>Pinças</li></ul>
+          <a class="svc-cta" data-wa="Olá! Quero um orçamento de pintura/funilaria." href="#" target="_blank" rel="noopener">Orçar pintura <i>→</i></a>
+        </article>
+        <article class="svc reveal" data-tilt>
+          <span class="svc-n hud">06</span>
+          <svg class="svc-ic" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 6l16 9v18l-16 9-16-9V15z"/><path d="M8 15l16 9 16-9M24 24v18"/></svg>
+          <h3>Peças em impressão 3D</h3>
+          <p>Peças e acabamentos sob medida, modelados e impressos em 3D para dar a assinatura final ao seu projeto.</p>
+          <ul class="chips"><li>Sob medida</li><li>Acabamento</li></ul>
+          <a class="svc-cta" data-wa="Olá! Quero um orçamento de peças em impressão 3D." href="#" target="_blank" rel="noopener">Orçar peça 3D <i>→</i></a>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============ PROJETO VITRINE ============ -->
+    <section class="showcase" id="vitrine" data-gear="3">
+      <div class="showcase-bg" aria-hidden="true">ECLIPSE</div>
+      <div class="showcase-art">
+        <svg class="lineart" id="lineart" viewBox="0 0 800 300" aria-hidden="true">
+          <defs>
+            <linearGradient id="lg" x1="0" x2="1"><stop offset="0" stop-color="#c4f82a"/><stop offset=".55" stop-color="#ff2bd6"/><stop offset="1" stop-color="#8b3dff"/></linearGradient>
+            <filter id="glow" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+          </defs>
+          <g fill="none" stroke="url(#lg)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" filter="url(#glow)">
+            <path class="draw" pathLength="1" d="M40 212 L52 182 Q60 168 92 164 L210 150 Q250 116 330 96 Q400 80 470 92 Q540 104 600 140 L700 154 Q748 162 760 186 L766 210 Q768 220 752 222 L700 222"/>
+            <path class="draw" pathLength="1" d="M594 222 L262 222"/>
+            <path class="draw" pathLength="1" d="M156 222 L58 222 Q40 222 40 212"/>
+            <path class="draw" pathLength="1" d="M262 108 Q320 100 380 102 L392 146 L236 150 Q244 128 262 108Z"/>
+            <path class="draw" pathLength="1" d="M404 102 Q470 104 528 134 L540 146 L414 146Z"/>
+            <path class="draw" pathLength="1" d="M210 150 L640 146 M70 192 L140 186 M660 176 L742 178"/>
+            <path class="draw" pathLength="1" d="M300 186 L520 184" opacity=".6"/>
+          </g>
+          <g class="wheels" fill="none" stroke="url(#lg)" stroke-width="2.4" filter="url(#glow)">
+            <g class="wheel" style="transform-origin:209px 222px"><circle class="draw" pathLength="1" cx="209" cy="222" r="46"/><circle cx="209" cy="222" r="30" opacity=".7"/><path d="M209 192v60M179 222h60M188 201l42 42M230 201l-42 42" opacity=".55"/></g>
+            <g class="wheel" style="transform-origin:647px 222px"><circle class="draw" pathLength="1" cx="647" cy="222" r="46"/><circle cx="647" cy="222" r="30" opacity=".7"/><path d="M647 192v60M617 222h60M626 201l42 42M668 201l-42 42" opacity=".55"/></g>
+          </g>
+          <path class="ground" d="M0 270 H800" stroke="rgba(255,255,255,.18)" stroke-dasharray="2 8"/>
+        </svg>
+      </div>
+      <div class="showcase-info">
+        <p class="eyebrow hud" data-scramble>/// 02 — Projeto vitrine</p>
+        <h2 class="sec-title" data-split>Mitsubishi <span class="pink">Eclipse</span></h2>
+        <p class="sec-sub">Estilo <em>Velozes e Furiosos</em>, construído aqui dentro. O projeto que resume o que a Street Race faz: potência de verdade com visual que para o trânsito.</p>
+        <div class="power"><b data-count="450">0</b><span>CV</span></div>
+        <ul class="bars" aria-label="Atributos do projeto">
+          <li><span>Potência</span><i style="--v:.95"></i></li>
+          <li><span>Ronco</span><i style="--v:.9"></i></li>
+          <li><span>Presença</span><i style="--v:1"></i></li>
+          <li><span>Estilo</span><i style="--v:1"></i></li>
+        </ul>
+        <a class="btn btn-ghost magnetic" href="https://instagram.com/streetracecustom" target="_blank" rel="noopener"><span>Ver no Instagram</span><i class="arrow" aria-hidden="true">↗</i></a>
+      </div>
+    </section>
+
+    <!-- ============ PORTFÓLIO (rolagem horizontal) ============ -->
+    <section class="projects" id="projetos" data-gear="4">
+      <div class="projects-pin">
+        <header class="sec-head projects-head">
+          <p class="eyebrow hud" data-scramble>/// 03 — Portfólio</p>
+          <h2 class="sec-title" data-split>Saiu do <span class="lime">nosso galpão</span></h2>
+          <p class="hud projects-hint">Arraste / role <i>→</i></p>
+        </header>
+        <div class="projects-track" id="projectsTrack">
+          <article class="pcard">
+            <div class="pcard-img"><img src="assets/img/bmw-m2-roxo.webp" alt="BMW M2 roxa no galpão da Street Race Custom" loading="lazy" width="608" height="836" /></div>
+            <div class="pcard-info"><span class="hud">Build 001</span><h3>BMW M2</h3><p>Roxo que não passa despercebido.</p></div>
+          </article>
+          <article class="pcard">
+            <div class="pcard-img"><img src="assets/img/bmw-e46-branco.webp" alt="BMW Série 3 E46 branca no elevador da Street Race Custom" loading="lazy" width="546" height="729" /></div>
+            <div class="pcard-info"><span class="hud">Build 002</span><h3>BMW Série 3 E46</h3><p>Clássico alemão no ponto.</p></div>
+          </article>
+          <article class="pcard">
+            <div class="pcard-img"><img src="assets/img/volvo-v40-branco.webp" alt="Volvo V40 branco na oficina da Street Race Custom" loading="lazy" width="470" height="506" /></div>
+            <div class="pcard-info"><span class="hud">Build 003</span><h3>Volvo V40</h3><p>Hatch premium com cuidado de vitrine.</p></div>
+          </article>
+          <a class="pcard pcard-cta" href="#monte">
+            <span class="hud">Build 004</span>
+            <h3>O seu carro<br>vem <span class="lime">aqui.</span></h3>
+            <p>Monte a sua máquina agora e mande o projeto pra gente.</p>
+            <span class="btn btn-lime"><span>Monte o seu</span><i class="arrow" aria-hidden="true">→</i></span>
+          </a>
+          <a class="pcard pcard-ig" href="https://instagram.com/streetracecustom" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" width="40" height="40" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="17.3" cy="6.7" r="1.1" fill="currentColor"/></svg>
+            <h3>@streetracecustom</h3>
+            <p>Bastidores, entregas e projetos novos toda semana.</p>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ MARCAS (partículas) ============ -->
+    <section class="brands" id="marcas" data-gear="5">
+      <header class="sec-head">
+        <p class="eyebrow hud" data-scramble>/// 04 — Marcas</p>
+        <h2 class="sec-title" data-split>Marcas que a gente <span class="pink">acelera</span></h2>
+        <p class="sec-sub">BMW, Audi e VW são a especialidade. Passe o mouse — ou toque — e veja a máquina se desmontar.</p>
+      </header>
+      <div class="brand-grid" id="brandGrid"></div>
+      <div class="ruler" aria-hidden="true"></div>
+    </section>
+
+    <!-- ============ MONTE O SEU CARRO ============ -->
+    <section class="builder" id="monte" data-gear="6">
+      <header class="sec-head builder-head">
+        <p class="eyebrow hud" data-scramble>/// 05 — Configurador</p>
+        <h2 class="sec-title" data-split>Monte o <span class="lime">seu carro</span></h2>
+        <p class="sec-sub">Escolha cor, faróis, motor, escape e suspensão. No final, o seu build vai direto pro nosso WhatsApp.</p>
+      </header>
+
+      <div class="cfg">
+        <div class="cfg-stage">
+          <div class="stage-frame" id="stageFrame">
+            <canvas id="paintBase" class="paint-canvas"></canvas>
+            <canvas id="paintNext" class="paint-canvas paint-next"></canvas>
+            <span class="paint-sweep" id="paintSweep" aria-hidden="true"></span>
+            <span class="corner c-tl" aria-hidden="true"></span><span class="corner c-tr" aria-hidden="true"></span>
+            <span class="corner c-bl" aria-hidden="true"></span><span class="corner c-br" aria-hidden="true"></span>
+            <div class="stage-hud hud">
+              <span id="buildId">BUILD #SRC-0000</span>
+              <span id="stageColor">Roxo Street · Brilho</span>
+            </div>
+            <div class="stage-note hud">Pré-visualização ilustrativa</div>
+          </div>
+          <ul class="cfg-stats" id="cfgStats" aria-label="Atributos do seu build"></ul>
+        </div>
+
+        <div class="cfg-panel">
+          <div class="cfg-tabs" role="tablist" id="cfgTabs">
+            <button role="tab" aria-selected="true" data-step="0"><b>01</b>Pintura</button>
+            <button role="tab" aria-selected="false" data-step="1"><b>02</b>Faróis</button>
+            <button role="tab" aria-selected="false" data-step="2"><b>03</b>Motor</button>
+            <button role="tab" aria-selected="false" data-step="3"><b>04</b>Escape</button>
+            <button role="tab" aria-selected="false" data-step="4"><b>05</b>Suspensão</button>
+            <button role="tab" aria-selected="false" data-step="5"><b>06</b>Extras</button>
+            <button role="tab" aria-selected="false" data-step="6"><b>07</b>Enviar</button>
+          </div>
+          <div class="cfg-progress" aria-hidden="true"><i id="cfgProgress"></i></div>
+
+          <div class="cfg-steps" id="cfgSteps">
+            <!-- 01 Pintura -->
+            <div class="step on" role="tabpanel" data-step="0">
+              <h3>Cor</h3>
+              <div class="swatches" id="swatches"></div>
+              <h3>Acabamento</h3>
+              <div class="seg" id="finishes"></div>
+            </div>
+            <!-- 02 Faróis -->
+            <div class="step" role="tabpanel" data-step="1">
+              <h3>Cor dos faróis (DRL)</h3>
+              <div class="swatches" id="drls"></div>
+              <p class="hint">A assinatura de luz muda a cara do carro. Veja na prévia.</p>
+            </div>
+            <!-- 03 Motor -->
+            <div class="step" role="tabpanel" data-step="2">
+              <h3>Seu motor é</h3>
+              <div class="seg" id="aspiration"></div>
+              <h3>Nível de preparação</h3>
+              <div class="opts" id="engineOpts"></div>
+            </div>
+            <!-- 04 Escape -->
+            <div class="step" role="tabpanel" data-step="3">
+              <h3>Escapamento</h3>
+              <div class="opts" id="exhaustOpts"></div>
+              <p class="hint">Aperte ▶ para ouvir uma simulação do ronco.</p>
+            </div>
+            <!-- 05 Suspensão -->
+            <div class="step" role="tabpanel" data-step="4">
+              <h3>Suspensão</h3>
+              <div class="opts" id="suspOpts"></div>
+              <h3>Altura <output id="heightOut" class="hud">-30 mm</output></h3>
+              <input type="range" id="height" min="0" max="80" step="5" value="30" aria-label="Rebaixamento em milímetros" />
+              <svg class="stance" id="stance" viewBox="0 0 400 120" aria-hidden="true">
+                <path class="stance-ground" d="M0 108H400"/>
+                <g id="stanceBody"><path d="M30 78 L38 62 Q44 54 64 52 L118 46 Q140 26 186 18 Q226 12 262 20 Q300 28 330 48 L370 54 Q388 58 390 70 L390 80 Q390 84 384 84 L30 84Z"/></g>
+                <g class="stance-wheel"><circle cx="105" cy="86" r="22"/><circle cx="105" cy="86" r="13"/></g>
+                <g class="stance-wheel"><circle cx="318" cy="86" r="22"/><circle cx="318" cy="86" r="13"/></g>
+              </svg>
+            </div>
+            <!-- 06 Extras -->
+            <div class="step" role="tabpanel" data-step="5">
+              <h3>Detalhes que fecham o projeto</h3>
+              <div class="checks" id="extras"></div>
+            </div>
+            <!-- 07 Enviar -->
+            <div class="step" role="tabpanel" data-step="6">
+              <h3>Qual é a sua máquina?</h3>
+              <form class="send" id="sendForm" novalidate>
+                <label><span>Marca</span>
+                  <select id="fBrand">
+                    <option>BMW</option><option>Audi</option><option>Volkswagen</option><option>Mitsubishi</option><option>Porsche</option><option>Mercedes-Benz</option><option>Volvo</option><option>Honda</option><option>Toyota</option><option>Chevrolet</option><option>Fiat</option><option>Hyundai</option><option>Outra</option>
+                  </select>
+                </label>
+                <label><span>Modelo e ano</span><input id="fModel" type="text" placeholder="Ex.: 320i 2019" autocomplete="off" /></label>
+                <label class="full"><span>Seu nome</span><input id="fName" type="text" placeholder="Como podemos te chamar?" autocomplete="name" /></label>
+                <div class="summary full" id="summary"></div>
+                <button class="btn btn-lime full magnetic" type="submit"><span>Enviar meu build no WhatsApp</span><i class="arrow" aria-hidden="true">→</i></button>
+                <p class="hint full">Sem compromisso: a equipe analisa o seu build e responde com um orçamento sob medida.</p>
+              </form>
+            </div>
+          </div>
+
+          <div class="cfg-nav">
+            <button class="btn btn-ghost btn-sm" id="cfgPrev" type="button"><span>← Voltar</span></button>
+            <button class="btn btn-lime btn-sm" id="cfgNext" type="button"><span>Próxima etapa →</span></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ AVALIAÇÕES ============ -->
+    <section class="reviews" id="avaliacoes" data-gear="7">
+      <div class="rating">
+        <p class="eyebrow hud" data-scramble>/// 06 — Avaliações</p>
+        <div class="rating-num"><b data-count="5" data-dec="1">0</b><span>/5</span></div>
+        <div class="stars" aria-label="Nota 5 de 5"><i></i><i></i><i></i><i></i><i></i></div>
+        <p class="sec-sub">Nota máxima no Google. Os clientes repetem sempre as mesmas quatro coisas:</p>
+        <a class="btn btn-ghost magnetic" href="https://www.google.com/maps/search/?api=1&query=Street+Race+Custom+Pedra+de+Guaratiba" target="_blank" rel="noopener"><span>Ler avaliações no Google</span><i class="arrow" aria-hidden="true">↗</i></a>
+      </div>
+      <div class="pillars">
+        <article class="pillar reveal"><span class="hud">01</span><h3>Diagnóstico preciso</h3><p>Antes de mexer, a gente entende. Você sabe exatamente o que o carro tem e o que vai ser feito.</p></article>
+        <article class="pillar reveal"><span class="hud">02</span><h3>Prazo cumprido</h3><p>Data combinada é data entregue. Seu carro não fica esquecido no fundo do galpão.</p></article>
+        <article class="pillar reveal"><span class="hud">03</span><h3>Galpão limpo</h3><p>Ambiente organizado e cuidadoso — do jeito que um carro de projeto merece ser tratado.</p></article>
+        <article class="pillar reveal"><span class="hud">04</span><h3>Orçamento justo</h3><p>Preço claro, sem surpresa no final. Você aprova cada etapa antes de acontecer.</p></article>
+      </div>
+    </section>
+
+    <!-- ============ LOCALIZAÇÃO ============ -->
+    <section class="location" id="local" data-gear="7">
+      <div class="loc-info">
+        <p class="eyebrow hud" data-scramble>/// 07 — Localização</p>
+        <h2 class="sec-title" data-split>Encosta <span class="lime">no galpão</span></h2>
+        <address>
+          <strong>Estr. da Matriz, 6906</strong><br />
+          Pedra de Guaratiba — Zona Oeste<br />
+          Rio de Janeiro — RJ
+        </address>
+        <div class="loc-actions">
+          <a class="btn btn-lime magnetic" href="https://www.google.com/maps/search/?api=1&query=Estr.+da+Matriz,+6906+-+Pedra+de+Guaratiba,+Rio+de+Janeiro+-+RJ" target="_blank" rel="noopener"><span>Abrir no Google Maps</span><i class="arrow" aria-hidden="true">↗</i></a>
+          <a class="btn btn-ghost magnetic" href="https://waze.com/ul?q=Estrada%20da%20Matriz%206906%20Pedra%20de%20Guaratiba%20Rio%20de%20Janeiro&navigate=yes" target="_blank" rel="noopener"><span>Ir com Waze</span><i class="arrow" aria-hidden="true">↗</i></a>
+        </div>
+        <ul class="contact-list hud">
+          <li><span>WhatsApp</span><a data-wa="Olá, Street Race Custom!" href="#" target="_blank" rel="noopener">(21) 99717-4825</a></li>
+          <li><span>Instagram</span><a href="https://instagram.com/streetracecustom" target="_blank" rel="noopener">@streetracecustom</a></li>
+        </ul>
+      </div>
+      <div class="map">
+        <iframe title="Mapa: Street Race Custom, Estr. da Matriz 6906, Pedra de Guaratiba" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+          src="https://maps.google.com/maps?q=Estr.%20da%20Matriz%2C%206906%20-%20Pedra%20de%20Guaratiba%2C%20Rio%20de%20Janeiro%20-%20RJ&z=15&output=embed"></iframe>
+        <span class="corner c-tl" aria-hidden="true"></span><span class="corner c-tr" aria-hidden="true"></span>
+        <span class="corner c-bl" aria-hidden="true"></span><span class="corner c-br" aria-hidden="true"></span>
+        <span class="map-pin hud" aria-hidden="true">◉ VOCÊ CHEGOU</span>
+      </div>
+    </section>
+
+    <!-- ============ CTA FINAL ============ -->
+    <section class="final" id="contato" data-gear="7">
+      <div class="final-marquee" aria-hidden="true"><div><span>BORA ACELERAR?</span><span>BORA ACELERAR?</span><span>BORA ACELERAR?</span><span>BORA ACELERAR?</span></div></div>
+      <h2 class="final-title" data-split>A sua máquina<br>começa <span class="lime">aqui.</span></h2>
+      <p class="sec-sub">Mande uma mensagem com o seu carro e o que você sonha pra ele. A gente responde com diagnóstico e orçamento.</p>
+      <a class="btn btn-lime btn-xl magnetic" data-wa="Olá, Street Race Custom! Quero construir a minha máquina." href="#" target="_blank" rel="noopener" data-rev><span>Chamar no WhatsApp</span><i class="arrow" aria-hidden="true">→</i></a>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-top">
+      <a class="brand brand-lg" href="#inicio" aria-label="Street Race Custom — início">
+        <span class="brand-flag" aria-hidden="true"></span>
+        <span class="brand-txt"><span class="brand-1">STREET RACE</span><span class="brand-2">CUSTOM</span></span>
+      </a>
+      <p class="footer-slogan">Construímos máquinas.</p>
+    </div>
+    <div class="footer-cols">
+      <div><h4 class="hud">Navegue</h4><a href="#servicos">Serviços</a><a href="#vitrine">Projeto vitrine</a><a href="#projetos">Portfólio</a><a href="#monte">Monte o seu carro</a><a href="#avaliacoes">Avaliações</a></div>
+      <div><h4 class="hud">Serviços</h4><span>Preparação turbo e aspirado</span><span>Remap</span><span>Escapamento em inox</span><span>Suspensão e rebaixamento</span><span>Pintura e funilaria</span><span>Peças em impressão 3D</span></div>
+      <div><h4 class="hud">Contato</h4><a data-wa="Olá, Street Race Custom!" href="#" target="_blank" rel="noopener">WhatsApp (21) 99717-4825</a><a href="https://instagram.com/streetracecustom" target="_blank" rel="noopener">Instagram @streetracecustom</a><span>Estr. da Matriz, 6906<br>Pedra de Guaratiba — RJ</span></div>
+    </div>
+    <div class="footer-bottom hud">
+      <span>© <span id="year">2026</span> Street Race Custom. Todos os direitos reservados.</span>
+      <span>Marcas exibidas pertencem aos seus respectivos donos.</span>
+      <a href="#inicio">Voltar ao topo ↑</a>
+    </div>
+  </footer>
+
+  <noscript><style>.reveal,[data-split]{opacity:1!important;transform:none!important}#loader{display:none}</style></noscript>
+  <script src="vendor/lenis.min.js" defer></script>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
