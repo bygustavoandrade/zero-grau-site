@@ -21,11 +21,9 @@ O site é estático (sem build), mas precisa de um servidor local, porque o conf
    ```
 3. Abra **http://localhost:5173** no Chrome ou Edge.
 
-`?nointro` no endereço pula as luzes de largada (ex.: `http://localhost:5173/?nointro`).
 
 ## O que tem no site
 
-- **Loader**: luzes de largada (5 luzes vermelhas → apagam → GO!).
 - **Hero** (inspirado na referência da Tesla): título ECLIPSE em painel de vidro, disco iluminado e faixa curva com as 5 especialidades. O Eclipse é 100% partículas em 3D (WebGL/three.js, ~35 mil esferas sombreadas, estilo Igloo): chega voando da esquerda, respira, gira levemente seguindo o mouse, abre espaço onde o cursor passa, vira poeira conforme a página rola (ou ao clicar) e se remonta. A foto nunca aparece: ela só é lida para posicionar e colorir as partículas.
 - **HUD do "game"**: barra de giro (progresso da rolagem), marcha atual (cada seção é uma marcha) e km/h conforme a velocidade da rolagem.
 - **Serviços**: cards com spotlight e tilt; o escapamento em inox é o destaque, com botão "Ouvir o ronco" (som sintetizado no navegador, sem arquivos de áudio).
@@ -47,7 +45,7 @@ O site é estático (sem build), mas precisa de um servidor local, porque o conf
 ## Estrutura
 
 - `index.html`, `css/style.css` — página e visual
-- `js/main.js` — loader, rolagem, HUD, animações
+- `js/main.js` — rolagem, HUD, animações
 - `js/hero.js` — disco, faixa curva e o Eclipse em partículas (WebGL)
 - `js/particles.js` + `js/brands.js` — logos em partículas
 - `js/configurator.js` + `js/paint.js` — configurador e pintura da foto

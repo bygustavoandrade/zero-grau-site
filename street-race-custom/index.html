@@ -15,16 +15,8 @@
   <link rel="stylesheet" href="css/style.css" />
   <link rel="preload" as="image" href="assets/img/eclipse-450cv.webp" />
 </head>
-<body class="is-loading">
+<body>
 
-  <!-- ============ LOADER: luzes de largada ============ -->
-  <div id="loader" aria-hidden="true">
-    <div class="lights">
-      <span></span><span></span><span></span><span></span><span></span>
-    </div>
-    <p class="loader-txt hud"><span id="loaderTxt">Aquecendo motor</span> <b id="loaderPct">0%</b></p>
-    <p class="loader-go">GO!</p>
-  </div>
 
   <!-- ============ HUD fixo ============ -->
   <div class="tach" aria-hidden="true"><div class="tach-fill" id="tachFill"></div><div class="tach-ticks"></div></div>
@@ -445,7 +437,7 @@
     </div>
   </footer>
 
-  <noscript><style>.reveal,[data-split]{opacity:1!important;transform:none!important}#loader{display:none}</style></noscript>
+  <noscript><style>.reveal,[data-split]{opacity:1!important;transform:none!important}</style></noscript>
   <script src="vendor/lenis.min.js" defer></script>
   <script type="module" src="js/main.js"></script>
 </body>

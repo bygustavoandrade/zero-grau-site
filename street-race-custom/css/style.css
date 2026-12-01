@@ -49,7 +49,6 @@ body::before { /* grain */
   content: ''; position: fixed; inset: 0; pointer-events: none; z-index: 90; opacity: 0.06; mix-blend-mode: overlay;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
-body.is-loading { overflow: hidden; }
 img { max-width: 100%; display: block; }
 a { color: inherit; text-decoration: none; }
 button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; padding: 0; }
@@ -90,33 +89,6 @@ em { }
 .btn-ghost:hover { background: rgba(184, 230, 42, 0.1); color: var(--lime); }
 .btn-sm { --h: 40px; padding: 0 18px; font-size: 12px; }
 .btn-xl { --h: 72px; padding: 0 40px; font-size: 17px; }
-
-/* ---------- loader: luzes de largada ---------- */
-#loader {
-  position: fixed; inset: 0; z-index: 200; background: var(--bg);
-  display: grid; place-content: center; justify-items: center; gap: 28px;
-  transition: clip-path 0.9s var(--ease-io);
-  clip-path: inset(0 0 0 0);
-}
-#loader.done { clip-path: inset(0 0 100% 0); }
-.lights { display: flex; gap: clamp(10px, 2vw, 18px); padding: 18px 22px; background: #0e0e12; border: 1px solid var(--line); border-radius: 12px; }
-.lights span {
-  width: clamp(36px, 7vw, 62px); aspect-ratio: 1; border-radius: 50%;
-  background: radial-gradient(circle at 35% 35%, #2a1016, #120709);
-  box-shadow: inset 0 0 0 3px #1b1b22;
-  transition: background 0.12s, box-shadow 0.12s;
-}
-.lights span.on { background: radial-gradient(circle at 35% 35%, #ff8090, var(--red) 45%, #8a0a18); box-shadow: inset 0 0 0 3px #1b1b22, 0 0 30px var(--red), 0 0 70px rgba(255, 49, 72, 0.5); }
-.lights.go span { background: radial-gradient(circle at 35% 35%, #f2ffcb, var(--lime) 45%, #5d7d0a); box-shadow: inset 0 0 0 3px #1b1b22, 0 0 30px var(--lime), 0 0 70px rgba(184, 230, 42, 0.5); }
-.loader-txt { color: var(--muted); margin: 0; }
-.loader-txt b { color: var(--text); font-weight: 600; }
-.loader-go {
-  position: absolute; inset: 0; margin: 0; display: grid; place-items: center; pointer-events: none;
-  font-family: var(--f-display); font-weight: 900; font-size: clamp(120px, 30vw, 420px); line-height: 1;
-  color: var(--lime); opacity: 0; transform: scale(0.6); text-shadow: 0 0 80px rgba(184, 230, 42, 0.6);
-}
-#loader.is-go .loader-go { animation: go 0.8s var(--ease) forwards; }
-@keyframes go { 0% { opacity: 0; transform: scale(0.6) skewX(-8deg); } 30% { opacity: 1; transform: scale(1) skewX(-8deg); } 100% { opacity: 0; transform: scale(1.6) skewX(-8deg); } }
 
 /* ---------- tach (scroll progress) ---------- */
 .tach { position: fixed; left: 0; right: 0; top: 0; height: 3px; z-index: 120; background: rgba(255, 255, 255, 0.05); pointer-events: none; }
@@ -634,7 +606,7 @@ input[type=range]::-moz-range-thumb { width: 18px; height: 18px; background: #05
    TYPE — closer to the inspiration: wide geometric display,
    wide HUD labels, clean sans for reading. Logo keeps its italic.
    ========================================================= */
-h1, h2, h3, .sec-title, .stat b, .power b, .rating-num b, .gear b, .speed b, .final-marquee span, .mobile-menu a:not(.btn), .opt strong, .check strong, .cfg-tabs b, .showcase-bg, .wave-word, .footer-slogan, .bcell .bname, .loader-go, .location address strong, .manifesto-text, .svc h3, .pcard h3, .pillar h3, .final-title { font-family: var(--f-display); }
+h1, h2, h3, .sec-title, .stat b, .power b, .rating-num b, .gear b, .speed b, .final-marquee span, .mobile-menu a:not(.btn), .opt strong, .check strong, .cfg-tabs b, .showcase-bg, .wave-word, .footer-slogan, .bcell .bname, .location address strong, .manifesto-text, .svc h3, .pcard h3, .pillar h3, .final-title { font-family: var(--f-display); }
 .brand-1 { font-family: var(--f-logo); font-style: italic; }
 .hud { letter-spacing: 0.08em; font-size: 11px; }
 .btn { font-family: var(--f-hud); font-weight: 400; font-size: 12px; letter-spacing: 0.08em; }
@@ -670,7 +642,6 @@ h1, h2, h3, .sec-title, .stat b, .power b, .rating-num b, .gear b, .speed b, .fi
 .gear b { font-size: 24px; }
 .speed b { font-size: 16px; }
 .mobile-menu a:not(.btn) { font-size: clamp(26px, 7.5vw, 46px); font-weight: 800; }
-.loader-go { font-weight: 900; }
 .location address strong { font-weight: 700; }
 .svc-cta { font-family: var(--f-hud); font-weight: 400; font-size: 11px; letter-spacing: 0.08em; }
 .listen { font-family: var(--f-hud); }

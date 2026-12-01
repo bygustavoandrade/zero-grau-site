@@ -1,4 +1,4 @@
-// Street Race Custom — page orchestration: start lights loader, smooth scroll, HUD (gear + km/h + tach),
+// Street Race Custom — page orchestration: smooth scroll, HUD (gear + km/h + tach),
 // text reveals, hero motion, horizontal portfolio, particle brands and the car configurator.
 import { initBrands } from './particles.js';
 import { initConfigurator } from './configurator.js';
@@ -237,42 +237,12 @@ function frame(now) {
   requestAnimationFrame(frame);
 }
 
-/* ---------- loader: F1-style start lights ---------- */
-async function runLoader() {
-  const loader = $('#loader');
-  const lights = $$('.lights span');
-  const pct = $('#loaderPct'), txt = $('#loaderTxt');
-  const heroImg = hero.image;
-  const assets = Promise.all([
-    document.fonts ? document.fonts.ready : Promise.resolve(),
-    heroImg.decode ? heroImg.decode().catch(() => {}) : Promise.resolve(),
-  ]);
-  const skip = params.has('nointro') || reduce;
-  if (!skip) {
-    const words = ['Aquecendo motor', 'Calibrando turbo', 'Pressão de óleo ok', 'Pneus na temperatura', 'Alinhando no grid'];
-    for (let i = 0; i < lights.length; i++) {
-      await wait(380);
-      lights[i].classList.add('on');
-      pct.textContent = `${(i + 1) * 20}%`;
-      txt.textContent = words[i];
-    }
-    await assets;
-    await wait(400 + Math.random() * 500);
-    lights.forEach((l) => l.classList.remove('on'));
-    $('.lights').classList.add('go');
-    txt.textContent = 'Largada'; pct.textContent = '';
-    loader.classList.add('is-go');
-    if (soundOn) rev('valve');
-    await wait(380);
-  } else { await assets; }
-  loader.classList.add('done');
-  document.body.classList.remove('is-loading');
+/* ---------- start: straight into the home ---------- */
+function start() {
   document.body.classList.add('is-ready');
-  scrambleTargets.forEach((el) => { if (el.getBoundingClientRect().top < innerHeight) { scramble(el, 900); } });
-  hero.intro();
-  setTimeout(() => loader.remove(), 1000);
+  scrambleTargets.forEach((el) => { if (el.getBoundingClientRect().top < innerHeight) scramble(el, 900); });
+  hero.intro(); // the Eclipse assembles from particles
 }
-const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 
 /* ---------- boot ---------- */
 window.addEventListener('load', sizeProjects);
@@ -283,4 +253,4 @@ initBrands($('#brandGrid'));
 initConfigurator({ isSoundOn: () => soundOn });
 sizeProjects();
 requestAnimationFrame(frame);
-runLoader();
+start();
