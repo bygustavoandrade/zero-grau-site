@@ -116,8 +116,8 @@ const VERT = `
     vec2 d = p.xy - uMouse;
     float dist = length(d);
     float f = (1.0 - smoothstep(0.0, uRadius, dist)) * uMouseOn * (1.0 - k);
-    p.xy += normalize(d + 1e-4) * f * (0.55 + aSeed.y * 0.5);
-    p.z += f * (0.9 + aSeed.z * 0.8);
+    p.xy += normalize(d + 1e-4) * f * (0.28 + aSeed.y * 0.25);
+    p.z += f * (0.5 + aSeed.z * 0.4);
 
     vec4 mv = modelViewMatrix * vec4(p, 1.0);
     gl_Position = projectionMatrix * mv;
@@ -231,7 +231,7 @@ class CarCloud {
     geo.setAttribute('aSeed', new THREE.Float32BufferAttribute(seed, 4));
     this.uniforms = {
       uTime: { value: 0 }, uAssemble: { value: 0 }, uDissolve: { value: 0 }, uScale: { value: 1 },
-      uHalfW: { value: W / 2 }, uMouse: { value: new THREE.Vector2(99, 99) }, uMouseOn: { value: 0 }, uRadius: { value: 1.1 },
+      uHalfW: { value: W / 2 }, uMouse: { value: new THREE.Vector2(99, 99) }, uMouseOn: { value: 0 }, uRadius: { value: 0.5 },
     };
     const mat = new THREE.ShaderMaterial({ vertexShader: VERT, fragmentShader: FRAG, uniforms: this.uniforms, transparent: true, depthWrite: true });
     this.points = new THREE.Points(geo, mat);
@@ -273,7 +273,7 @@ class CarCloud {
       if (ray.ray.intersectPlane(plane, hit)) {
         this.group.worldToLocal(hit);
         this.mouse.tx = hit.x; this.mouse.ty = hit.y;
-        this.mouse.inside = Math.abs(hit.x) < this.halfW * 1.15 && Math.abs(hit.y) < 3.2;
+        this.mouse.inside = Math.abs(hit.x) < this.halfW * 1.08 && Math.abs(hit.y) < 2.8;
       }
       this.loop();
     });
