@@ -63,7 +63,7 @@ $$('[data-split]').forEach((el) => splitChars(el));
 
 /* manifesto: word-by-word light-up on scroll */
 const mani = $('#manifestoText');
-const HL = ['diagnóstico', 'preciso,', 'prazo', 'cumprido,', 'galpão', 'limpo', 'orçamento', 'justo', 'performance,', 'presença'];
+const HL = ['preparadora:', 'desempenho,', 'estética', 'funcionalidade.', 'diagnóstico', 'preciso,', 'prazo', 'cumprido,', 'galpão', 'limpo', 'orçamento', 'justo,'];
 mani.innerHTML = mani.textContent.split(/\s+/).map((w) => `<span class="mw${HL.includes(w.toLowerCase()) ? ' hl' : ''}">${w}</span>`).join(' ');
 const maniWords = $$('.mw', mani);
 

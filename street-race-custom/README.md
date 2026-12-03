@@ -1,6 +1,6 @@
 # Street Race Custom — site
 
-Site da Street Race Custom, oficina de alta performance e customização em Pedra de Guaratiba (RJ). *Construímos máquinas.*
+Site da Street Race Custom, preparadora automotiva em Pedra de Guaratiba (RJ): modifica carros para ir além do padrão de fábrica em desempenho, estética e funcionalidade. *Construímos máquinas.*
 Uma criação Base Studio.
 
 ## Como rodar
@@ -26,7 +26,7 @@ O site é estático (sem build), mas precisa de um servidor local, porque as par
 
 - **Hero** (inspirado na referência da Tesla): título ECLIPSE em painel de vidro, disco iluminado e faixa curva com as 5 especialidades. O Eclipse é 100% partículas em 3D (WebGL/three.js, ~35 mil esferas sombreadas, estilo Igloo): chega voando da esquerda, respira, gira levemente seguindo o mouse, abre espaço onde o cursor passa, vira poeira conforme a página rola (ou ao clicar) e se remonta. A foto nunca aparece: ela só é lida para posicionar e colorir as partículas.
 - **HUD do "game"**: barra de giro (progresso da rolagem), marcha atual (cada seção é uma marcha) e km/h conforme a velocidade da rolagem.
-- **Serviços**: cards com spotlight e tilt; o escapamento em inox é o destaque, com botão "Ouvir o ronco" (som sintetizado no navegador, sem arquivos de áudio).
+- **Serviços**: escapamento em inox em destaque (com "Ouvir o ronco", som sintetizado no navegador), preparação de motor, remap, suspensão, funilaria, peças 3D e um card largo de pintura automotiva.
 - **Projeto vitrine**: contorno do Eclipse (traçado da própria foto) desenhado em neon conforme a rolagem.
 - **Portfólio**: galeria com rolagem horizontal (arrastar no celular).
 - **Marcas**: logos que se montam com partículas e se desintegram ao passar o mouse/tocar.
@@ -36,8 +36,8 @@ O site é estático (sem build), mas precisa de um servidor local, porque as par
 
 ## Para revisar antes de publicar
 
-- **Fotos do portfólio**: as legendas (BMW M2, BMW E46, Volvo V40) são genéricas; troque pelo serviço feito em cada carro.
-- **Foto do Eclipse (`assets/img/eclipse-450cv.webp`)**: é um recorte de uma foto de evento enviada como referência, não do carro da oficina, e a pintura é a do filme. Antes de publicar, troque por uma foto do Eclipse da Street Race (vista 3/4 lateral, fundo removido, mesmo nome de arquivo) — as partículas e o contorno da vitrine se ajustam sozinhos à nova imagem (o contorno precisa ser traçado de novo).
+- **Portfólio**: cada card já é um link (hoje para o perfil @streetracecustom). Quando houver os links dos posts, troque o `href` de cada `a.pcard-link` no `index.html`, na mesma ordem das fotos. As legendas também são genéricas e podem ser trocadas pelo serviço feito.
+- **Foto do Eclipse (`assets/img/eclipse-450cv.webp`)**: recorte de uma foto de evento, repintado de vermelho no tom do Eclipse da oficina. O ideal é trocar por uma foto lateral/3/4 do próprio carro, com fundo removido e o mesmo nome de arquivo; as partículas se ajustam sozinhas (o contorno da vitrine precisa ser traçado de novo).
 - **Avaliações**: o site mostra os 4 pontos que os clientes elogiam, sem inventar depoimentos. Com autorização, dá para colocar comentários reais do Google.
 
 ## Estrutura
