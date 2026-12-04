@@ -198,7 +198,7 @@ class CarCloud {
     let dmax = 1; for (let i = 0; i < inside.length; i++) if (inside[i] > dmax && inside[i] < 1e5) dmax = inside[i];
 
     const W = 10, H = (W * ih) / iw, sp = W / cols;
-    this.halfW = W / 2; this.spacing = sp;
+    this.halfW = W / 2; this.halfH = H / 2; this.spacing = sp;
     const pos = [], col = [], seed = [];
     const push = (x, y, z, r, g, b) => {
       pos.push(x, y, z); col.push(r, g, b);
@@ -273,7 +273,7 @@ class CarCloud {
       if (ray.ray.intersectPlane(plane, hit)) {
         this.group.worldToLocal(hit);
         this.mouse.tx = hit.x; this.mouse.ty = hit.y;
-        this.mouse.inside = Math.abs(hit.x) < this.halfW * 1.08 && Math.abs(hit.y) < 2.8;
+        this.mouse.inside = Math.abs(hit.x) < this.halfW * 1.08 && Math.abs(hit.y) < this.halfH * 1.1;
       }
       this.loop();
     });
