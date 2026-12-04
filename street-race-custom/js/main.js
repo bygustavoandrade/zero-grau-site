@@ -1,7 +1,6 @@
 // Street Race Custom — page orchestration: smooth scroll, HUD (gear + km/h + tach),
 // text reveals, hero motion, horizontal portfolio and particle brands.
 import { initBrands } from './particles.js';
-import { rev } from './audio.js';
 import { initHero } from './hero.js';
 
 const $ = (s, r = document) => r.querySelector(s);
@@ -93,23 +92,8 @@ function countUp(el) {
   requestAnimationFrame(step);
 }
 
-/* ---------- sound toggle ---------- */
-let soundOn = false;
-const soundBtn = $('#soundBtn');
-soundBtn.addEventListener('click', () => {
-  soundOn = !soundOn;
-  soundBtn.setAttribute('aria-pressed', String(soundOn));
-  $('#soundState').textContent = soundOn ? 'ON' : 'OFF';
-  if (soundOn) rev('full', { short: true });
-});
-$$('[data-rev]').forEach((b) => b.addEventListener('pointerenter', () => { if (soundOn) rev('valve', { short: true }); }));
+/* ---------- inox card: animated flow bars (decorative, no sound) ---------- */
 $$('.wave-bars').forEach((w) => { for (let i = 0; i < 56; i++) { const b = document.createElement('i'); b.style.setProperty('--d', (Math.random() * -1.2).toFixed(2) + 's'); b.style.setProperty('--h', (0.25 + Math.random() * 0.75).toFixed(2)); w.appendChild(b); } });
-$$('[data-sound]').forEach((b) => b.addEventListener('click', () => {
-  const ms = rev(b.dataset.sound);
-  const card = b.closest('.svc');
-  b.classList.add('is-playing'); if (card) card.classList.add('playing');
-  setTimeout(() => { b.classList.remove('is-playing'); if (card) card.classList.remove('playing'); }, ms);
-}));
 
 /* ---------- mobile menu ---------- */
 const burger = $('#burger'), menu = $('#mobileMenu');
