@@ -37,7 +37,7 @@ O site é estático (sem build), mas precisa de um servidor local, porque as par
 ## Para revisar antes de publicar
 
 - **Portfólio**: cada card já é um link (hoje para o perfil @streetracecustom). Quando houver os links dos posts, troque o `href` de cada `a.pcard-link` no `index.html`, na mesma ordem das fotos. As legendas também são genéricas e podem ser trocadas pelo serviço feito.
-- **Imagem do Eclipse (`assets/img/eclipse-450cv.webp`)**: recorte da ilustração do próprio carro da oficina (aerofólio, teto solar, rodas escuras, intercooler), com a placa e a mão no teto removidas, tom de pôr do sol neutralizado e espelhada. Uma foto real do carro em 3/4, com fundo limpo e mesmo nome de arquivo, deixa as partículas ainda mais fiéis (o contorno da vitrine precisa ser refeito).
+- **Imagem do Eclipse (`assets/img/eclipse-450cv.webp`)**: foto de um Eclipse vermelho no mesmo ângulo lateral 3/4 da versão anterior, com detalhes do carro da oficina (rodas escuras, intercooler, teto solar fumê), ponta do nariz reconstruída e espelhada. Uma foto real do carro da oficina nesse ângulo, com fundo limpo e mesmo nome de arquivo, deixa as partículas ainda mais fiéis. O contorno da vitrine é desenhado à mão em `index.html` (`#lineart`).
 - **Avaliações**: o site mostra os 4 pontos que os clientes elogiam, sem inventar depoimentos. Com autorização, dá para colocar comentários reais do Google.
 
 ## Estrutura

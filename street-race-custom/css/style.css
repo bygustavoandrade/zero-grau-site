@@ -566,7 +566,7 @@ h1, h2, h3, .sec-title, .stat b, .power b, .rating-num b, .gear b, .speed b, .fi
 .hx-dots i.on { outline: 1px solid var(--lime); outline-offset: 0.25cqw; background: var(--lime); }
 .hx-dots-l { left: 3.2%; } .hx-dots-r { right: 3.2%; }
 
-.hx-car { position: absolute; left: 50%; top: 10.2cqw; width: 45cqw; aspect-ratio: 1076 / 704; translate: -50% 0; }
+.hx-car { position: absolute; left: 50%; top: 11.2cqw; width: 52cqw; aspect-ratio: 1008 / 568; translate: -50% 0; }
 .hx-car canvas { position: absolute; left: -22%; right: -22%; top: -30%; bottom: -16%; width: 144%; height: 146%; pointer-events: none; }
 .hx-shadow { position: absolute; left: 4%; right: 2%; bottom: -2%; height: 14%; border-radius: 50%; background: radial-gradient(closest-side, rgba(0, 0, 0, 0.75), transparent); z-index: -1; transition: opacity 0.8s; }
 .hx-car.dust .hx-shadow { opacity: 0.15; }
@@ -597,7 +597,7 @@ h1, h2, h3, .sec-title, .stat b, .power b, .rating-num b, .gear b, .speed b, .fi
   .hx-panel { position: relative; inset: auto; width: 100%; height: auto; padding: 34px 12px 20px; border-radius: 18px; }
   .hx-kicker { top: 12px; font-size: 9px; }
   .hx-title { font-size: 15.5vw; margin: 4px 0 0; }
-  .hx-car { position: relative; left: auto; top: auto; translate: none; width: min(92%, 560px); margin-top: -10vw; }
+  .hx-car { position: relative; left: auto; top: auto; translate: none; width: min(98%, 620px); margin-top: -9vw; }
   .hx-copy { position: relative; left: auto; top: auto; translate: none; width: 100%; margin-top: 22px; }
   .hx-tag { font-size: clamp(22px, 5.6vw, 32px); }
   .hx-lede { font-size: 15px; margin-top: 10px; }
