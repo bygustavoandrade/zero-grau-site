@@ -1,7 +1,8 @@
 // Street Race Custom — page orchestration: smooth scroll, HUD (gear + km/h + tach),
-// text reveals, hero motion, horizontal portfolio and particle brands.
+// text reveals, hero motion, 3D portfolio car and particle brands.
 import { initBrands } from './particles.js';
 import { initHero } from './hero.js';
+import { initGarage } from './garage.js';
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -148,16 +149,6 @@ if (fine && !reduce) {
 /* ---------- hero (disc, spec band, Eclipse in particles) ---------- */
 const hero = initHero();
 
-/* ---------- horizontal portfolio ---------- */
-const proj = $('.projects'), track = $('#projectsTrack');
-let projOverflow = 0;
-const isWide = () => innerWidth > 860;
-function sizeProjects() {
-  if (!isWide()) { proj.style.height = ''; projOverflow = 0; track.style.transform = ''; return; }
-  projOverflow = Math.max(0, track.scrollWidth - innerWidth);
-  proj.style.height = `${innerHeight + projOverflow}px`;
-}
-
 /* ---------- scroll-driven frame ---------- */
 const heroEl = $('#inicio');
 const nav = $('#nav'), tach = $('#tachFill'), gearEl = $('#gear'), kmhEl = $('#kmh');
@@ -207,12 +198,6 @@ function frame(now) {
   lineDraws.forEach((p, i) => p.style.setProperty('--draw', String(1 - clamp(sp * 1.3 - i * 0.05))));
   showBg.style.setProperty('--bgx', `${(0.5 - clamp((innerHeight - sr.top) / (sr.height + innerHeight))) * 30}%`);
 
-  // portfolio horizontal travel
-  if (projOverflow) {
-    const pr = proj.getBoundingClientRect();
-    const pp = clamp(-pr.top / (pr.height - innerHeight));
-    track.style.transform = `translate3d(${-pp * projOverflow}px,0,0)`;
-  }
   // brand ruler drift
   const rr = ruler.getBoundingClientRect();
   ruler.style.setProperty('--rx', `${(rr.top / innerHeight - 0.5) * -60}px`);
@@ -228,11 +213,9 @@ function start() {
 }
 
 /* ---------- boot ---------- */
-window.addEventListener('load', sizeProjects);
-addEventListener('resize', sizeProjects);
 initLenis();
 if (lenis) { const raf = (t) => { lenis.raf(t); requestAnimationFrame(raf); }; requestAnimationFrame(raf); }
 initBrands($('#brandGrid'));
-sizeProjects();
+initGarage();
 requestAnimationFrame(frame);
 start();

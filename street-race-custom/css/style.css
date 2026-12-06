@@ -279,36 +279,7 @@ main > section { position: relative; padding: clamp(90px, 12vw, 160px) var(--pad
 .in .bars i::after, .bars.in i::after { transform: scaleX(1); }
 .bars li:nth-child(2) i::after { transition-delay: 0.1s; } .bars li:nth-child(3) i::after { transition-delay: 0.2s; } .bars li:nth-child(4) i::after { transition-delay: 0.3s; }
 
-/* =========================================================
-   PORTFÓLIO horizontal
-   ========================================================= */
-.projects { padding: 0 !important; }
-.projects-pin { position: sticky; top: 0; height: 100svh; overflow: hidden; display: flex; flex-direction: column; justify-content: center; padding: 90px 0 40px; }
-.projects-head { width: 100%; padding: 0 var(--pad); margin-bottom: 36px; display: grid; grid-template-columns: 1fr auto; align-items: end; max-width: none; }
-.projects-head .eyebrow { grid-column: 1 / -1; }
-.projects-hint { color: var(--muted); margin: 0; }
-.projects-hint i { font-style: normal; color: var(--lime); display: inline-block; animation: nudge 1.4s var(--ease) infinite; }
 @keyframes nudge { 50% { transform: translateX(6px); } }
-.projects-track { display: flex; gap: 20px; padding: 0 var(--pad); width: max-content; will-change: transform; }
-.pcard {
-  position: relative; flex: none; width: clamp(280px, 30vw, 420px); height: min(58svh, 560px);
-  clip-path: polygon(0 0, calc(100% - 26px) 0, 100% 26px, 100% 100%, 26px 100%, 0 calc(100% - 26px));
-  background: var(--panel); overflow: hidden; display: block;
-}
-.pcard-img { position: absolute; inset: 0; }
-.pcard-img img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.12); transition: transform 1.2s var(--ease), filter 0.6s; filter: saturate(0.9) brightness(0.85); }
-.pcard:hover .pcard-img img { transform: scale(1.02); filter: saturate(1.1) brightness(1); }
-.pcard-img::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 45%, rgba(6, 6, 8, 0.95)); }
-.pcard-info { position: absolute; left: 24px; right: 24px; bottom: 22px; }
-.pcard-info .hud { color: var(--lime); }
-.pcard h3 { margin: 6px 0 4px; font-weight: 900; text-transform: uppercase; font-size: clamp(28px, 2.6vw, 38px); line-height: 0.95; }
-.pcard p { margin: 0; color: var(--muted); }
-.pcard::before { content: ''; position: absolute; inset: 0; z-index: 2; border: 1px solid var(--line-2); clip-path: inherit; pointer-events: none; transition: border-color 0.4s; }
-.pcard:hover::before { border-color: var(--lime); }
-.pcard-cta { padding: 30px; display: flex; flex-direction: column; justify-content: flex-end; gap: 14px; background: linear-gradient(160deg, #18191c, #0e0f11); }
-.pcard-cta .hud { color: var(--pink); }
-.pcard-cta h3 { font-size: clamp(38px, 3.6vw, 56px); }
-.pcard-cta .btn { align-self: flex-start; }
 
 /* =========================================================
    MARCAS (particle disintegration)
@@ -403,10 +374,6 @@ main > section { position: relative; padding: clamp(90px, 12vw, 160px) var(--pad
 @media (max-width: 860px) {
   .showcase, .reviews, .location { grid-template-columns: 1fr; }
   .showcase-art { order: -1; }
-  .projects-pin { position: relative; height: auto; padding: 90px 0 60px; }
-  .projects-track { overflow-x: auto; width: 100%; scroll-snap-type: x mandatory; padding-bottom: 10px; scrollbar-width: none; transform: none !important; }
-  .projects-track::-webkit-scrollbar { display: none; }
-  .pcard { scroll-snap-align: center; width: 78vw; height: 60svh; }
   .brand-grid { grid-template-columns: repeat(2, 1fr); }
 }
 @media (max-width: 640px) {
@@ -468,7 +435,7 @@ main > section { position: relative; padding: clamp(90px, 12vw, 160px) var(--pad
    TYPE — closer to the inspiration: wide geometric display,
    wide HUD labels, clean sans for reading. Logo keeps its italic.
    ========================================================= */
-h1, h2, h3, .sec-title, .stat b, .power b, .rating-num b, .gear b, .speed b, .final-marquee span, .mobile-menu a:not(.btn), .showcase-bg, .wave-word, .footer-slogan, .bcell .bname, .location address strong, .manifesto-text, .svc h3, .pcard h3, .pillar h3, .final-title { font-family: var(--f-display); }
+h1, h2, h3, .sec-title, .stat b, .power b, .rating-num b, .gear b, .speed b, .final-marquee span, .mobile-menu a:not(.btn), .showcase-bg, .wave-word, .footer-slogan, .bcell .bname, .location address strong, .manifesto-text, .svc h3, .pillar h3, .final-title { font-family: var(--f-display); }
 .brand-1 { font-family: var(--f-logo); font-style: italic; }
 .hud { letter-spacing: 0.08em; font-size: 11px; }
 .btn { font-family: var(--f-hud); font-weight: 400; font-size: 12px; letter-spacing: 0.08em; }
@@ -482,8 +449,6 @@ h1, h2, h3, .sec-title, .stat b, .power b, .rating-num b, .gear b, .speed b, .fi
 .stat b { font-size: clamp(44px, 4.8vw, 76px); }
 .svc h3 { font-size: clamp(18px, 1.55vw, 24px); font-weight: 700; line-height: 1.15; }
 .svc-hero h3 { font-size: clamp(26px, 2.8vw, 42px); font-weight: 800; }
-.pcard h3 { font-size: clamp(20px, 1.8vw, 28px); font-weight: 700; }
-.pcard-cta h3 { font-size: clamp(26px, 2.6vw, 40px); }
 .pillar h3 { font-size: clamp(16px, 1.4vw, 20px); font-weight: 700; line-height: 1.2; }
 .power b { font-size: clamp(72px, 9vw, 140px); background: linear-gradient(180deg, #fff 30%, #9aa0aa); -webkit-background-clip: text; background-clip: text; filter: drop-shadow(0 0 30px rgba(184, 230, 42, 0.25)); }
 .power span { color: var(--lime); font-family: var(--f-hud); font-size: 20px; }
@@ -510,7 +475,7 @@ h1, h2, h3, .sec-title, .stat b, .power b, .rating-num b, .gear b, .speed b, .fi
 .wave-bars i { background: linear-gradient(180deg, var(--lime), #5e7512); }
 .wave-word { -webkit-text-stroke: 1px rgba(255, 255, 255, 0.08); }
 .heat { display: none; }
-.pillar .hud, .pcard-cta .hud { color: var(--lime); }
+.pillar .hud { color: var(--lime); }
 .nav-links .nav-hot::before { background: var(--lime); box-shadow: 0 0 8px var(--lime); }
 .tach-fill { background: linear-gradient(90deg, var(--lime) 0%, var(--lime) 80%, #fff 100%); }
 .footer::before { background: linear-gradient(90deg, transparent, var(--lime), transparent); }
@@ -630,8 +595,6 @@ main > section { padding: clamp(72px, 9vw, 128px) var(--pad); }
 .power b { font-size: clamp(52px, 6vw, 92px); }
 .power span { font-size: 15px; }
 .showcase-bg { font-size: clamp(80px, 14vw, 220px); }
-.pcard h3 { font-size: clamp(18px, 1.5vw, 22px); font-weight: 600; }
-.pcard-cta h3 { font-size: clamp(22px, 2vw, 30px); font-weight: 700; }
 .rating-num b { font-size: clamp(72px, 8vw, 124px); }
 .rating-num span { font-size: 20px; }
 .stars i { width: 26px; height: 26px; }
@@ -663,8 +626,45 @@ main > section { padding: clamp(72px, 9vw, 128px) var(--pad); }
 @media (max-width: 860px) { .svc-paint { grid-template-columns: 1fr; } .paint-strip { min-height: 120px; } }
 
 /* portfolio cards open the Instagram post */
-.pcard-link { cursor: pointer; }
-.pcard-go { position: absolute; top: 18px; right: 22px; z-index: 3; padding: 6px 10px; background: rgba(6, 6, 8, 0.7); border: 1px solid var(--line-2); color: #fff; font-size: 9.5px; opacity: 0; transform: translateY(-6px); transition: opacity 0.35s, transform 0.35s var(--ease); }
-.pcard-link:hover .pcard-go, .pcard-link:focus-visible .pcard-go { opacity: 1; transform: none; }
-@media (hover: none) { .pcard-go { opacity: 1; transform: none; } }
 .paint-strip { align-self: center; min-height: 0; height: clamp(130px, 14vw, 200px); }
+
+/* =========================================================
+   PORTFÓLIO — GT3 RS em 3D
+   ========================================================= */
+.garage { max-width: calc(var(--maxw) + var(--pad) * 2); margin: 0 auto; }
+.garage-head { margin-bottom: clamp(24px, 3vw, 40px); }
+.garage-stage {
+  position: relative; height: clamp(340px, 62vw, 640px); max-height: 74svh;
+  background: radial-gradient(70% 60% at 50% 62%, rgba(184, 230, 42, 0.1), transparent 70%), radial-gradient(100% 70% at 50% 100%, #17181b, var(--bg) 75%);
+  border: 1px solid var(--line); overflow: hidden; user-select: none; -webkit-user-select: none;
+}
+.garage-stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; cursor: grab; touch-action: pan-y; }
+.garage-stage.grabbing canvas { cursor: grabbing; }
+.garage-tag { position: absolute; left: 18px; top: 14px; margin: 0; color: var(--muted); font-size: 10px; pointer-events: none; }
+.garage-hint { position: absolute; left: 50%; bottom: 64px; translate: -50% 0; margin: 0; padding: 8px 14px; color: #fff; font-size: 10px; background: rgba(6, 6, 8, 0.6); border: 1px solid var(--line-2); pointer-events: none; transition: opacity 0.6s; white-space: nowrap; }
+.garage-hint i { font-style: normal; color: var(--lime); margin-right: 6px; }
+.garage-stage.used .garage-hint { opacity: 0; }
+.garage-views { position: absolute; left: 50%; bottom: 14px; translate: -50% 0; display: flex; gap: 0; border: 1px solid var(--line-2); background: rgba(6, 6, 8, 0.7); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); max-width: calc(100% - 24px); overflow-x: auto; scrollbar-width: none; }
+.garage-views::-webkit-scrollbar { display: none; }
+.garage-views button { padding: 10px 14px; font-size: 9.5px; color: var(--muted); white-space: nowrap; border-right: 1px solid var(--line); transition: color 0.3s, background 0.3s; }
+.garage-views button:last-child { border-right: 0; }
+.garage-views button:hover { color: #fff; }
+.garage-views button[aria-pressed='true'] { color: #050505; background: var(--lime); }
+.garage-nogl { display: none; position: absolute; inset: 0; place-items: center; margin: 0; color: var(--muted); }
+.garage-stage.no-gl .garage-nogl { display: grid; }
+.garage-specs { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border: 1px solid var(--line); border-top: 0; }
+.garage-specs li { padding: 20px 22px; border-right: 1px solid var(--line); }
+.garage-specs li:last-child { border-right: 0; }
+.garage-specs b { font-family: var(--f-display); font-weight: 700; font-size: clamp(28px, 2.8vw, 42px); line-height: 1; background: var(--silver); -webkit-background-clip: text; background-clip: text; color: transparent; font-variant-numeric: tabular-nums; }
+.garage-specs span { margin-left: 6px; font-family: var(--f-hud); font-size: 11px; color: var(--lime); text-transform: uppercase; }
+.garage-specs small { display: block; margin-top: 8px; color: var(--muted); font-size: 14px; }
+.garage-note { margin: 14px 0 0; color: var(--dim); font-size: 13px; }
+@media (max-width: 860px) {
+  .garage-specs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .garage-specs li:nth-child(2) { border-right: 0; }
+  .garage-specs li:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
+}
+@media (max-width: 640px) {
+  .garage-stage { height: 62svh; max-height: 520px; }
+  .garage-hint { bottom: 58px; }
+}

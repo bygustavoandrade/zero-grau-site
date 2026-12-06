@@ -13,6 +13,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Michroma&family=Manrope:wght@400;500;600;700;800&family=Saira:ital,wght@1,800;1,900&family=Unbounded:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/style.css" />
+  <script type="importmap">{ "imports": { "three": "./vendor/three/three.module.js" } }</script>
   <link rel="preload" as="image" href="assets/img/eclipse-450cv.webp" />
 </head>
 <body>
@@ -232,53 +233,34 @@
       </div>
     </section>
 
-    <!-- ============ PORTFÓLIO (rolagem horizontal) ============ -->
-    <section class="projects" id="projetos" data-gear="4">
-      <div class="projects-pin">
-        <header class="sec-head projects-head">
-          <p class="eyebrow hud" data-scramble>Portfólio</p>
-          <h2 class="sec-title" data-split>Saiu do <span class="lime">nosso galpão</span></h2>
-          <p class="hud projects-hint">Arraste / role <i>→</i></p>
-        </header>
-        <div class="projects-track" id="projectsTrack">
-          <a class="pcard pcard-link" href="https://www.instagram.com/p/DeAkNQfkRZ-/" target="_blank" rel="noopener" aria-label="BMW M2: ver a publicação no Instagram da Street Race Custom">
-            <div class="pcard-img"><img src="assets/img/bmw-m2-roxo.webp" alt="BMW M2 roxa no galpão da Street Race Custom" loading="lazy" width="608" height="836" /></div>
-            <span class="pcard-go hud">Ver no Instagram ↗</span>
-            <div class="pcard-info"><span class="hud">Build 001</span><h3>BMW M2</h3></div>
-          </a>
-          <a class="pcard pcard-link" href="https://www.instagram.com/p/DdjpTedERUc/" target="_blank" rel="noopener" aria-label="BMW Série 3 E46: ver a publicação no Instagram da Street Race Custom">
-            <div class="pcard-img"><img src="assets/img/bmw-e46-branco.webp" alt="BMW Série 3 E46 branca no elevador da Street Race Custom" loading="lazy" width="546" height="729" /></div>
-            <span class="pcard-go hud">Ver no Instagram ↗</span>
-            <div class="pcard-info"><span class="hud">Build 002</span><h3>BMW Série 3 E46</h3></div>
-          </a>
-          <a class="pcard pcard-link" href="https://www.instagram.com/p/Dad7KkTEZYu/" target="_blank" rel="noopener" aria-label="Mercedes-Benz C204: ver a publicação no Instagram da Street Race Custom">
-            <div class="pcard-img"><img src="assets/img/mercedes-c204-vermelho.webp" alt="Mercedes-Benz Classe C C204 vermelha no galpão da Street Race Custom" loading="lazy" width="548" height="642" /></div>
-            <span class="pcard-go hud">Ver no Instagram ↗</span>
-            <div class="pcard-info"><span class="hud">Build 003</span><h3>Mercedes-Benz C204</h3></div>
-          </a>
-          <a class="pcard pcard-link" href="https://www.instagram.com/p/DagXlcSkmMK/" target="_blank" rel="noopener" aria-label="BMW 135i Coupé: ver a publicação no Instagram da Street Race Custom">
-            <div class="pcard-img"><img src="assets/img/bmw-135i-preto.webp" alt="BMW 135i coupé preta ao lado de um câmbio na bancada da Street Race Custom" loading="lazy" width="590" height="732" /></div>
-            <span class="pcard-go hud">Ver no Instagram ↗</span>
-            <div class="pcard-info"><span class="hud">Build 004</span><h3>BMW 135i Coupé</h3></div>
-          </a>
-          <a class="pcard pcard-link" href="https://www.instagram.com/reel/DbEnp_vxFoC/" target="_blank" rel="noopener" aria-label="BMW Série 3: ver a publicação no Instagram da Street Race Custom">
-            <div class="pcard-img"><img src="assets/img/bmw-serie3-azul.webp" alt="BMW Série 3 azul recebendo acabamento na Street Race Custom" loading="lazy" width="312" height="402" /></div>
-            <span class="pcard-go hud">Ver o vídeo ↗</span>
-            <div class="pcard-info"><span class="hud">Build 005</span><h3>BMW Série 3</h3></div>
-          </a>
-          <a class="pcard pcard-link" href="https://www.instagram.com/p/DZw_uMxEb68/" target="_blank" rel="noopener" aria-label="Mitsubishi Eclipse 420 Turbo: ver a publicação no Instagram da Street Race Custom">
-            <div class="pcard-img"><img src="assets/img/eclipse-preto-420.webp" alt="Mitsubishi Eclipse preto com intercooler aparente no galpão da Street Race Custom" loading="lazy" width="590" height="688" /></div>
-            <span class="pcard-go hud">Ver no Instagram ↗</span>
-            <div class="pcard-info"><span class="hud">Build 006</span><h3>Mitsubishi Eclipse</h3></div>
-          </a>
-          <a class="pcard pcard-cta" data-wa="Olá, Street Race Custom! Quero fazer um projeto no meu carro." href="#" target="_blank" rel="noopener">
-            <span class="hud">Build 007</span>
-            <h3>O seu carro<br>vem <span class="lime">aqui.</span></h3>
-            <p>Conta pra gente o que você quer no seu carro e receba um orçamento.</p>
-            <span class="btn btn-lime"><span>Fazer orçamento</span><i class="arrow" aria-hidden="true">→</i></span>
-          </a>
+    <!-- ============ PORTFÓLIO (GT3 RS em 3D) ============ -->
+    <section class="garage" id="projetos" data-gear="4">
+      <header class="sec-head garage-head">
+        <p class="eyebrow hud" data-scramble>Portfólio</p>
+        <h2 class="sec-title" data-split>Porsche 911 <span class="lime">GT3 RS</span></h2>
+      </header>
+      <div class="garage-stage" id="garageStage">
+        <canvas id="garageCanvas" role="img" aria-label="Porsche 911 GT3 RS em 3D. Arraste para girar."></canvas>
+        <span class="corner c-tl" aria-hidden="true"></span><span class="corner c-tr" aria-hidden="true"></span>
+        <span class="corner c-bl" aria-hidden="true"></span><span class="corner c-br" aria-hidden="true"></span>
+        <p class="garage-tag hud">911 GT3 RS · 992</p>
+        <p class="garage-hint hud" aria-hidden="true"><i>⟲</i> Arraste para girar</p>
+        <div class="garage-views" role="group" aria-label="Vistas do carro">
+          <button type="button" class="hud" data-view="34f" aria-pressed="true">3/4 frente</button>
+          <button type="button" class="hud" data-view="lado" aria-pressed="false">Lateral</button>
+          <button type="button" class="hud" data-view="frente" aria-pressed="false">Frente</button>
+          <button type="button" class="hud" data-view="tras" aria-pressed="false">Traseira</button>
+          <button type="button" class="hud" data-view="34t" aria-pressed="false">3/4 traseira</button>
         </div>
+        <p class="garage-nogl">Seu navegador não suporta 3D (WebGL).</p>
       </div>
+      <ul class="garage-specs" aria-label="Ficha técnica">
+        <li><b>525</b><span>cv</span><small>4.0 boxer aspirado, 9.000 rpm</small></li>
+        <li><b>3,2</b><span>s</span><small>de 0 a 100 km/h</small></li>
+        <li><b>296</b><span>km/h</span><small>de velocidade máxima</small></li>
+        <li><b>860</b><span>kg</span><small>de downforce a 285 km/h</small></li>
+      </ul>
+      <p class="garage-note">Modelo 3D ilustrativo. Dados de fábrica do 911 GT3 RS (geração 992).</p>
     </section>
 
     <!-- ============ MARCAS (partículas) ============ -->
