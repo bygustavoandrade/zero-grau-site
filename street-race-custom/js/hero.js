@@ -46,10 +46,10 @@ function buildRing(svg, specs) {
   svg.innerHTML = `
     <defs>
       <radialGradient id="disc" gradientUnits="userSpaceOnUse" cx="720" cy="330" r="900">
-        <stop offset="0" stop-color="#3a3c40"/><stop offset=".32" stop-color="#232427"/><stop offset=".62" stop-color="#141517"/><stop offset="1" stop-color="#0b0c0c"/>
+        <stop offset="0" stop-color="#4a5c12"/><stop offset=".32" stop-color="#25300c"/><stop offset=".62" stop-color="#121510"/><stop offset="1" stop-color="#0b0c0c"/>
       </radialGradient>
       <radialGradient id="spot" gradientUnits="userSpaceOnUse" cx="720" cy="560" r="520">
-        <stop offset="0" stop-color="#ffffff" stop-opacity=".09"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+        <stop offset="0" stop-color="#b8e62a" stop-opacity=".22"/><stop offset="1" stop-color="#b8e62a" stop-opacity="0"/>
       </radialGradient>
       <linearGradient id="seg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#222327"/><stop offset="1" stop-color="#101113"/></linearGradient>
       <linearGradient id="segHot" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2c2e31"/><stop offset="1" stop-color="#141517"/></linearGradient>
@@ -122,7 +122,7 @@ const VERT = `
     vec4 mv = modelViewMatrix * vec4(p, 1.0);
     gl_Position = projectionMatrix * mv;
     gl_PointSize = uScale * (0.75 + aSeed.w * 0.5) * (1.0 - k * 0.45) / -mv.z;
-    vColor = mix(aColor, vec3(0.92, 0.93, 0.95), k * 0.5 * step(0.5, aSeed.z));
+    vColor = mix(aColor, vec3(0.72, 0.9, 0.16), k * 0.55 * step(0.45, aSeed.z));
     vAlpha = ta * (1.0 - smoothstep(0.55, 1.0, k));
   }`;
 
@@ -223,7 +223,7 @@ class CarCloud {
     }
     // a faint haze of stray beads around the car
     for (let n = 0; n < 320; n++) {
-      push((Math.random() - 0.5) * W * 1.15, (Math.random() - 0.62) * H * 1.15, (Math.random() - 0.5) * 2.2, 0.55, 0.56, 0.58);
+      push((Math.random() - 0.5) * W * 1.15, (Math.random() - 0.62) * H * 1.15, (Math.random() - 0.5) * 2.2, 0.5, 0.58, 0.4);
     }
     const geo = new THREE.BufferGeometry();
     geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
