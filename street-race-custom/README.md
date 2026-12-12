@@ -28,7 +28,7 @@ O site é estático (sem build), mas precisa de um servidor local, porque as par
 - **HUD do "game"**: barra de giro (progresso da rolagem), marcha atual (cada seção é uma marcha) e km/h conforme a velocidade da rolagem.
 - **Serviços**: escapamento em inox em destaque, preparação de motor, remap, suspensão, funilaria, peças 3D e um card largo de pintura automotiva.
 - **Projeto vitrine**: contorno do Eclipse (traçado da própria foto) desenhado em neon conforme a rolagem.
-- **Portfólio**: Porsche 911 GT3 RS (992) em 3D, girando com o mouse/dedo, com botões de vista e ficha técnica. Hoje o carro é modelado em código (`js/garage.js`). Para usar um modelo 3D real, coloque o arquivo em `assets/3d/gt3rs.glb` e adicione `data-model="assets/3d/gt3rs.glb"` na `div#garageStage` do `index.html` (se o carro aparecer de ré, acrescente `data-flip="1"`). Lembre de dar o crédito exigido pela licença do modelo.
+- **Portfólio**: Porsche 911 GT3 RS (992) em 5 fotos (`assets/img/gt3rs/`). Arrastar a foto troca o ângulo como se girasse o carro; também há setas, teclado e botões de ângulo, e a ficha técnica de fábrica.
 - **Marcas**: logos que se montam com partículas e se desintegram ao passar o mouse/tocar.
 - **Avaliações** (5,0 no Google), **localização** com mapa e **CTA final**.
 - Botão de WhatsApp fixo, botões magnéticos, rolagem suave (Lenis). O site não tem som.
@@ -36,7 +36,7 @@ O site é estático (sem build), mas precisa de um servidor local, porque as par
 
 ## Para revisar antes de publicar
 
-- **Modelo 3D do portfólio**: o GT3 RS feito em código é ilustrativo. Um modelo .glb real (ex.: o "Porsche 911 GT3 RS" de musiss no Sketchfab, licença CC-BY) deixa o carro fiel às fotos; veja acima como trocar.
+- **Fotos do GT3 RS**: são fotos de divulgação da Porsche enviadas como referência. Para uso público, confirme os direitos de uso ou troque por fotos próprias.
 - **Imagem do Eclipse (`assets/img/eclipse-450cv.webp`)**: recorte do Eclipse verde estilo *Velozes e Furiosos* (foto de evento). As partículas são geradas a partir dela; para trocar, use outra foto no mesmo ângulo com o mesmo nome de arquivo.
 - **Avaliações**: o site mostra os 4 pontos que os clientes elogiam, sem inventar depoimentos. Com autorização, dá para colocar comentários reais do Google.
 
@@ -45,10 +45,10 @@ O site é estático (sem build), mas precisa de um servidor local, porque as par
 - `index.html`, `css/style.css` — página e visual
 - `js/main.js` — rolagem, HUD, animações
 - `js/hero.js` — disco, faixa curva e o Eclipse em partículas (WebGL)
-- `js/garage.js` — GT3 RS em 3D do portfólio
+- `js/garage.js` — galeria do GT3 RS no portfólio
 - `js/particles.js` + `js/brands.js` — logos em partículas
 - `assets/img/` — fotos e logo
 - `vendor/lenis.min.js` — rolagem suave (MIT, ver `vendor/LENIS-LICENSE`)
-- `vendor/three/` — three.js r165 e o GLTFLoader (MIT, ver `vendor/three/LICENSE`)
+- `vendor/three/` — three.js r165 (MIT, ver `vendor/three/LICENSE`)
 
 Logos das marcas: [Simple Icons](https://simpleicons.org) (CC0). As marcas pertencem aos seus donos e aparecem só para indicar os carros atendidos.

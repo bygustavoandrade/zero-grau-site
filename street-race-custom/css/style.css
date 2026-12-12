@@ -629,29 +629,30 @@ main > section { padding: clamp(72px, 9vw, 128px) var(--pad); }
 .paint-strip { align-self: center; min-height: 0; height: clamp(130px, 14vw, 200px); }
 
 /* =========================================================
-   PORTFÓLIO — GT3 RS em 3D
+   PORTFÓLIO — GT3 RS (galeria de fotos que "gira")
    ========================================================= */
 .garage { max-width: calc(var(--maxw) + var(--pad) * 2); margin: 0 auto; }
 .garage-head { margin-bottom: clamp(24px, 3vw, 40px); }
-.garage-stage {
-  position: relative; height: clamp(340px, 62vw, 640px); max-height: 74svh;
-  background: radial-gradient(70% 60% at 50% 62%, rgba(184, 230, 42, 0.1), transparent 70%), radial-gradient(100% 70% at 50% 100%, #17181b, var(--bg) 75%);
-  border: 1px solid var(--line); overflow: hidden; user-select: none; -webkit-user-select: none;
-}
-.garage-stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; cursor: grab; touch-action: pan-y; }
-.garage-stage.grabbing canvas { cursor: grabbing; }
-.garage-tag { position: absolute; left: 18px; top: 14px; margin: 0; color: var(--muted); font-size: 10px; pointer-events: none; }
-.garage-hint { position: absolute; left: 50%; bottom: 64px; translate: -50% 0; margin: 0; padding: 8px 14px; color: #fff; font-size: 10px; background: rgba(6, 6, 8, 0.6); border: 1px solid var(--line-2); pointer-events: none; transition: opacity 0.6s; white-space: nowrap; }
-.garage-hint i { font-style: normal; color: var(--lime); margin-right: 6px; }
+.garage-stage { position: relative; border: 1px solid var(--line); background: #0b0c0e; overflow: hidden; user-select: none; -webkit-user-select: none; outline-offset: 4px; }
+.garage-frame { position: relative; aspect-ratio: 2 / 1; max-height: calc(100svh - 320px); min-height: 300px; width: 100%; cursor: grab; touch-action: pan-y; }
+.garage-stage.grabbing .garage-frame { cursor: grabbing; }
+.gshot { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transform: scale(1.03); transition: opacity 0.55s var(--ease), transform 1.2s var(--ease); pointer-events: none; }
+.gshot.on { opacity: 1; transform: none; }
+.garage-frame::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, rgba(6, 6, 8, 0.45), transparent 22%, transparent 70%, rgba(6, 6, 8, 0.7)); }
+.garage-tag { position: absolute; left: 18px; top: 14px; z-index: 2; margin: 0; color: #fff; font-size: 10px; pointer-events: none; display: flex; gap: 14px; }
+.garage-tag span { color: var(--lime); }
+.garage-hint { position: absolute; left: 50%; top: 50%; translate: -50% -50%; z-index: 2; margin: 0; padding: 9px 16px; color: #fff; font-size: 10px; background: rgba(6, 6, 8, 0.6); border: 1px solid var(--line-2); pointer-events: none; transition: opacity 0.6s; white-space: nowrap; }
+.garage-hint i { font-style: normal; color: var(--lime); margin-right: 8px; }
 .garage-stage.used .garage-hint { opacity: 0; }
-.garage-views { position: absolute; left: 50%; bottom: 14px; translate: -50% 0; display: flex; gap: 0; border: 1px solid var(--line-2); background: rgba(6, 6, 8, 0.7); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); max-width: calc(100% - 24px); overflow-x: auto; scrollbar-width: none; }
+.garage-arrow { position: absolute; top: 50%; translate: 0 -50%; z-index: 2; width: 48px; height: 48px; display: grid; place-items: center; font-size: 18px; color: #fff; background: rgba(6, 6, 8, 0.55); border: 1px solid var(--line-2); transition: background 0.3s, color 0.3s; }
+.garage-arrow:hover { background: var(--lime); color: #050505; }
+.garage-prev { left: 14px; } .garage-next { right: 14px; }
+.garage-views { position: absolute; left: 50%; bottom: 14px; translate: -50% 0; z-index: 2; display: flex; border: 1px solid var(--line-2); background: rgba(6, 6, 8, 0.7); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); max-width: calc(100% - 24px); overflow-x: auto; scrollbar-width: none; }
 .garage-views::-webkit-scrollbar { display: none; }
 .garage-views button { padding: 10px 14px; font-size: 9.5px; color: var(--muted); white-space: nowrap; border-right: 1px solid var(--line); transition: color 0.3s, background 0.3s; }
 .garage-views button:last-child { border-right: 0; }
 .garage-views button:hover { color: #fff; }
 .garage-views button[aria-pressed='true'] { color: #050505; background: var(--lime); }
-.garage-nogl { display: none; position: absolute; inset: 0; place-items: center; margin: 0; color: var(--muted); }
-.garage-stage.no-gl .garage-nogl { display: grid; }
 .garage-specs { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border: 1px solid var(--line); border-top: 0; }
 .garage-specs li { padding: 20px 22px; border-right: 1px solid var(--line); }
 .garage-specs li:last-child { border-right: 0; }
@@ -665,6 +666,8 @@ main > section { padding: clamp(72px, 9vw, 128px) var(--pad); }
   .garage-specs li:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
 }
 @media (max-width: 640px) {
-  .garage-stage { height: 62svh; max-height: 520px; }
-  .garage-hint { bottom: 58px; }
+  .garage-frame { aspect-ratio: 4 / 3.2; }
+  .garage-arrow { width: 40px; height: 40px; }
+  .garage-hint { top: auto; bottom: 14px; translate: -50% 0; }
+  .garage-views { position: static; translate: none; max-width: none; border-width: 1px 0 0; }
 }

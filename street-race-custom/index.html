@@ -13,7 +13,6 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Michroma&family=Manrope:wght@400;500;600;700;800&family=Saira:ital,wght@1,800;1,900&family=Unbounded:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/style.css" />
-  <script type="importmap">{ "imports": { "three": "./vendor/three/three.module.js" } }</script>
   <link rel="preload" as="image" href="assets/img/eclipse-450cv.webp" />
 </head>
 <body>
@@ -233,26 +232,33 @@
       </div>
     </section>
 
-    <!-- ============ PORTFÓLIO (GT3 RS em 3D) ============ -->
+    <!-- ============ PORTFÓLIO (GT3 RS em fotos) ============ -->
     <section class="garage" id="projetos" data-gear="4">
       <header class="sec-head garage-head">
         <p class="eyebrow hud" data-scramble>Portfólio</p>
         <h2 class="sec-title" data-split>Porsche 911 <span class="lime">GT3 RS</span></h2>
       </header>
-      <div class="garage-stage" id="garageStage">
-        <canvas id="garageCanvas" role="img" aria-label="Porsche 911 GT3 RS em 3D. Arraste para girar."></canvas>
+      <div class="garage-stage" id="garageStage" tabindex="0" aria-roledescription="galeria" aria-label="Porsche 911 GT3 RS: arraste ou use as setas para ver outros ângulos">
+        <div class="garage-frame">
+          <img class="gshot on" src="assets/img/gt3rs/frente-34.webp" alt="Porsche 911 GT3 RS branco com rodas vermelhas, visto de frente em 3/4 no estúdio" width="1368" height="912" draggable="false" />
+          <img class="gshot" src="assets/img/gt3rs/lateral.webp" alt="Porsche 911 GT3 RS de lado, acelerando na pista, com a faixa GT3 RS na porta" width="1536" height="864" loading="lazy" draggable="false" />
+          <img class="gshot" src="assets/img/gt3rs/traseira-34.webp" alt="Porsche 911 GT3 RS visto de trás em 3/4, com o aerofólio de pescoço de cisne" width="1516" height="854" loading="lazy" draggable="false" />
+          <img class="gshot" src="assets/img/gt3rs/traseira.webp" alt="Traseira do Porsche 911 GT3 RS na pista, com o aerofólio e as duas saídas de escape" width="1280" height="720" loading="lazy" draggable="false" />
+          <img class="gshot" src="assets/img/gt3rs/pista.webp" alt="Porsche 911 GT3 RS com faróis acesos fazendo curva no autódromo" width="1492" height="849" loading="lazy" draggable="false" />
+        </div>
         <span class="corner c-tl" aria-hidden="true"></span><span class="corner c-tr" aria-hidden="true"></span>
         <span class="corner c-bl" aria-hidden="true"></span><span class="corner c-br" aria-hidden="true"></span>
-        <p class="garage-tag hud">911 GT3 RS · 992</p>
-        <p class="garage-hint hud" aria-hidden="true"><i>⟲</i> Arraste para girar</p>
-        <div class="garage-views" role="group" aria-label="Vistas do carro">
-          <button type="button" class="hud" data-view="34f" aria-pressed="true">3/4 frente</button>
-          <button type="button" class="hud" data-view="lado" aria-pressed="false">Lateral</button>
-          <button type="button" class="hud" data-view="frente" aria-pressed="false">Frente</button>
-          <button type="button" class="hud" data-view="tras" aria-pressed="false">Traseira</button>
-          <button type="button" class="hud" data-view="34t" aria-pressed="false">3/4 traseira</button>
+        <p class="garage-tag hud">911 GT3 RS · 992 <span id="garageCount">01 / 05</span></p>
+        <p class="garage-hint hud" aria-hidden="true"><i>⟷</i> Arraste para girar</p>
+        <button type="button" class="garage-arrow garage-prev" id="garagePrev" aria-label="Ângulo anterior">←</button>
+        <button type="button" class="garage-arrow garage-next" id="garageNext" aria-label="Próximo ângulo">→</button>
+        <div class="garage-views" role="group" aria-label="Ângulos do carro">
+          <button type="button" class="hud" data-view="0" aria-pressed="true">3/4 frente</button>
+          <button type="button" class="hud" data-view="1" aria-pressed="false">Lateral</button>
+          <button type="button" class="hud" data-view="2" aria-pressed="false">3/4 traseira</button>
+          <button type="button" class="hud" data-view="3" aria-pressed="false">Traseira</button>
+          <button type="button" class="hud" data-view="4" aria-pressed="false">Na pista</button>
         </div>
-        <p class="garage-nogl">Seu navegador não suporta 3D (WebGL).</p>
       </div>
       <ul class="garage-specs" aria-label="Ficha técnica">
         <li><b>525</b><span>cv</span><small>4.0 boxer aspirado, 9.000 rpm</small></li>
@@ -260,7 +266,7 @@
         <li><b>296</b><span>km/h</span><small>de velocidade máxima</small></li>
         <li><b>860</b><span>kg</span><small>de downforce a 285 km/h</small></li>
       </ul>
-      <p class="garage-note">Modelo 3D ilustrativo. Dados de fábrica do 911 GT3 RS (geração 992).</p>
+      <p class="garage-note">Dados de fábrica do 911 GT3 RS (geração 992).</p>
     </section>
 
     <!-- ============ MARCAS (partículas) ============ -->
