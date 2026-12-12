@@ -146,7 +146,7 @@ if (fine && !reduce) {
   });
 }
 
-/* ---------- hero (disc, spec band, Eclipse in particles) ---------- */
+/* ---------- hero (disc, spec band, car in particles) ---------- */
 const hero = initHero();
 
 /* ---------- scroll-driven frame ---------- */
@@ -182,7 +182,7 @@ function frame(now) {
   kmh = lerp(kmh, Math.min(320, Math.abs(v) * 0.09), 0.08);
   kmhEl.textContent = String(Math.round(kmh)).padStart(3, '0');
 
-  // hero: the Eclipse blows away as the page scrolls past it
+  // hero: the car blows away as the page scrolls past it
   const hh = heroEl.offsetHeight || innerHeight;
   hero.setScroll(clamp((y / (hh * 0.6) - 0.12) / 0.88));
 
@@ -209,7 +209,7 @@ function frame(now) {
 function start() {
   document.body.classList.add('is-ready');
   scrambleTargets.forEach((el) => { if (el.getBoundingClientRect().top < innerHeight) scramble(el, 900); });
-  hero.intro(); // the Eclipse assembles from particles
+  hero.intro(); // the car assembles from particles
 }
 
 /* ---------- boot ---------- */

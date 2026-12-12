@@ -1,5 +1,5 @@
 // HOME hero: the lit disc with its curved spec band (SVG, 1440×940 design space)
-// and the Eclipse as a living 3D cloud of beads (WebGL).
+// and the showcase car (GT3 RS) as a living 3D cloud of beads (WebGL).
 
 import * as THREE from '../vendor/three/three.module.js';
 
@@ -77,7 +77,7 @@ function buildRing(svg, specs) {
   });
 }
 
-/* ---------------- the Eclipse as a 3D particle cloud (WebGL) ----------------
+/* ---------------- the showcase car as a 3D particle cloud (WebGL) ----------------
    No photo is ever shown: the cut-out image is only read to place ~35k beads.
    Each bead gets a colour from the photo and a depth from how far it sits inside the
    silhouette, so the car has volume. The beads breathe, the car floats and turns a little
@@ -209,7 +209,7 @@ class CarCloud {
       if (!inside[i]) continue;
       const j = i * 4;
       // photo colour, lifted a little so dark parts still read as beads
-      const r = Math.pow(px[j] / 255, 0.9), g = Math.pow(px[j + 1] / 255, 0.9), b = Math.pow(px[j + 2] / 255, 0.9);
+      const r = Math.pow(px[j] / 255, 0.72), g = Math.pow(px[j + 1] / 255, 0.72), b = Math.pow(px[j + 2] / 255, 0.72);
       const d = inside[i] / dmax;
       const wx = (x + 0.5) * sp - W / 2 + (Math.random() - 0.5) * sp * 0.7;
       const wy = H / 2 - (y + 0.5) * sp + (Math.random() - 0.5) * sp * 0.7;
