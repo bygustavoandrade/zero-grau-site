@@ -41,7 +41,7 @@ O site é estático (sem build), mas precisa de um servidor local, porque as par
 
 - `index.html`, `css/style.css` — página e visual
 - `js/main.js` — rolagem, HUD, animações
-- `js/hero.js` — disco, faixa curva e o Eclipse em partículas (WebGL)
+- `js/hero.js` — disco, faixa curva e o GT3 RS em partículas (WebGL)
 - `js/garage.js` — galeria do GT3 RS no portfólio
 - `js/particles.js` + `js/brands.js` — logos em partículas
 - `assets/img/` — `gt3rs-particulas.webp` (base das partículas do topo, sem placa e espelhada) e as fotos do GT3 RS
