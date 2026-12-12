@@ -1,4 +1,4 @@
-// Street Race Custom — page orchestration: smooth scroll, HUD (gear + km/h + tach),
+// FKRace — page orchestration: smooth scroll, HUD (gear + km/h + tach),
 // text reveals, hero motion, 3D portfolio car and particle brands.
 import { initBrands } from './particles.js';
 import { initHero } from './hero.js';
@@ -6,7 +6,7 @@ import { initGarage } from './garage.js';
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
-const WA = '5521997174825';
+const WA = ''; // fictional brand: WhatsApp opens without a fixed number
 const params = new URLSearchParams(location.search);
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
@@ -78,7 +78,7 @@ const io = new IntersectionObserver((entries) => {
     io.unobserve(el);
   });
 }, { threshold: 0.2, rootMargin: '0px 0px -6% 0px' });
-$$('[data-split], .reveal, .stat, .stars, .bars, [data-count], .showcase').forEach((el) => io.observe(el));
+$$('[data-split], .reveal, .stat, .bars, [data-count], .showcase').forEach((el) => io.observe(el));
 const scrambleTargets = $$('[data-scramble]');
 
 function countUp(el) {

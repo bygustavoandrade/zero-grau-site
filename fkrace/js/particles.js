@@ -2,7 +2,7 @@
 // disintegrate into neon dust on hover / tap (and now and then on their own).
 import { BRANDS } from './brands.js';
 
-const COLORS = ['#e9ecf2', '#b8e62a', '#ffffff', '#8d929c'];
+const COLORS = ['#e9ecf2', '#f2121a', '#ffffff', '#8d929c'];
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const easeOut = (t) => 1 - Math.pow(1 - t, 3);
 const easeInOut = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
